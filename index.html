@@ -1,0 +1,1032 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Taller de Inglés</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Caveat:wght@500;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Concepto: hoja de ejercicios. Fondo gris azulado, tarjetas blancas, respuestas en letra manuscrita azul tinta. */
+:root{
+  --bg:#EEF0F6; --surface:#FFFFFF; --ink:#15172B; --muted:#585D78; --line:#D3D8E8;
+  --accent:#2B4BDB; --on-accent:#FFFFFF; --ok:#0E7A4D; --ok-bg:#DDF4E8; --bad:#B3261E; --bad-bg:#FCE4E1;
+  --mark:#FFE27A; --mark-ink:#15172B; --soft:#F5F6FB;
+  --display:'Bricolage Grotesque','Trebuchet MS',system-ui,sans-serif;
+  --body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --hand:'Caveat','Segoe Print','Bradley Hand',cursive;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1120; --surface:#181B2E; --ink:#ECEEF8; --muted:#9AA0BD; --line:#2B3050;
+    --accent:#8FA4FF; --on-accent:#0F1120; --ok:#5BD39B; --ok-bg:#12372A; --bad:#FF8A80; --bad-bg:#3C1B1F;
+    --mark:#5E4F0B; --mark-ink:#ECEEF8; --soft:#1F2338; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1120; --surface:#181B2E; --ink:#ECEEF8; --muted:#9AA0BD; --line:#2B3050;
+  --accent:#8FA4FF; --on-accent:#0F1120; --ok:#5BD39B; --ok-bg:#12372A; --bad:#FF8A80; --bad-bg:#3C1B1F;
+  --mark:#5E4F0B; --mark-ink:#ECEEF8; --soft:#1F2338; color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{color-scheme:light}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;margin:0}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(2rem,6vw,3rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.5rem;font-weight:800}
+h3{font-size:1.05rem;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.muted{color:var(--muted)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+.btn{border:2px solid var(--ink);background:var(--surface);padding:10px 16px;border-radius:10px;font-weight:600;min-height:44px}
+.btn:hover{background:var(--soft)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+.btn.ghost{border-color:var(--line);color:var(--muted);font-weight:500}
+.btn.small{padding:6px 12px;min-height:36px;font-size:.9rem}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+
+/* Inicio */
+.hero{display:grid;gap:12px;padding-block:12px 20px}
+.hero p{max-width:60ch;color:var(--muted)}
+.stats{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;padding:14px 0 18px;border-block:2px solid var(--ink)}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.82rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 26px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:8px;text-align:left;align-content:start}
+button.card{width:100%}
+button.card:hover{border-color:var(--accent)}
+.card h3{font-size:1.1rem}
+.card p{font-size:.92rem;color:var(--muted)}
+.meter{height:8px;background:var(--soft);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.meter i{display:block;height:100%;background:var(--ok);width:0}
+.meta{display:flex;justify-content:space-between;font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* Barra superior */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:10px 0;display:flex;gap:12px;align-items:center;border-bottom:2px solid var(--line)}
+.bar .title{flex:1;min-width:0;font-family:var(--display);font-weight:800;font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .count{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);white-space:nowrap}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+
+/* Módulo */
+.mhead{display:grid;gap:10px;padding:18px 0}
+.stamp{justify-self:start;border:2px solid var(--accent);color:var(--accent);padding:2px 10px;font-weight:600;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-2deg);border-radius:4px}
+details.rule{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px 16px}
+details.rule summary{cursor:pointer;font-weight:600}
+details.rule .rb{padding-top:8px;display:grid;gap:6px;font-size:.95rem}
+details.rule ul{margin:0;padding-left:20px;display:grid;gap:4px}
+.rounds{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:16px}
+.round{background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:12px;text-align:left;display:grid;gap:6px}
+.round:hover{border-color:var(--accent)}
+.dots{display:flex;gap:3px;flex-wrap:wrap}
+.dots i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.dots i.ok{background:var(--ok)}
+.dots i.bad{background:var(--bad)}
+
+/* Preguntas */
+.ins{margin:22px 0 10px;font-weight:600;padding:8px 12px;background:var(--mark);color:var(--mark-ink);border-radius:8px;font-size:.95rem}
+.q{background:var(--surface);border:2px solid var(--line);border-left-width:8px;border-radius:12px;padding:14px 16px;margin-top:12px;display:grid;grid-template-columns:auto 1fr;gap:4px 12px}
+.q[data-s="ok"]{border-left-color:var(--ok)}
+.q[data-s="bad"]{border-left-color:var(--bad)}
+.q[data-s="idle"]{border-left-color:var(--line)}
+.qn{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--muted);min-width:1.6ch;font-variant-numeric:tabular-nums}
+.qb{min-width:0;display:grid;gap:10px}
+.tag{font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.qt{font-size:1.1rem;line-height:2.2}
+.qt .lead{display:block;line-height:1.4}
+.blank,.line{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:var(--accent);background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:0 6px;text-align:center;max-width:100%;vertical-align:baseline}
+.blank{width:12ch}
+.line{width:100%;text-align:left;margin-top:4px;padding-inline:2px}
+.blank:focus,.line:focus{outline:none;border-bottom-color:var(--accent);background:var(--soft)}
+.blank.ok,.line.ok{color:var(--ok);border-bottom-color:var(--ok)}
+.blank.bad,.line.bad{color:var(--bad);border-bottom-color:var(--bad);text-decoration:line-through}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;text-align:left;border:2px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;min-height:44px;align-items:flex-start}
+.opt:hover{border-color:var(--accent)}
+.opt b{font-family:var(--display);color:var(--muted)}
+.opt.sel{border-color:var(--accent);background:var(--soft)}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.qact{display:flex;gap:8px;flex-wrap:wrap}
+.hint{background:var(--mark);color:var(--mark-ink);padding:6px 10px;border-radius:8px;font-size:.92rem}
+.fb{display:grid;gap:8px;font-size:.96rem}
+.fhead{font-weight:600}
+.fhead.ok{color:var(--ok)}
+.fhead.bad{color:var(--bad)}
+.ans{font-family:var(--hand);font-weight:700;font-size:1.3rem;color:var(--ok)}
+details.why{background:var(--soft);border-radius:10px;padding:10px 12px}
+details.why summary{cursor:pointer;font-weight:600}
+details.why .wb{display:grid;gap:8px;padding-top:8px}
+details.why ul{margin:0;padding-left:20px}
+.foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.sum{margin-top:24px;background:var(--surface);border:2px solid var(--ink);border-radius:14px;padding:18px;display:grid;gap:12px}
+.sum .big{font-family:var(--display);font-weight:800;font-size:2.4rem;font-variant-numeric:tabular-nums}
+.sum .st{justify-self:start;border:3px solid var(--ok);color:var(--ok);padding:2px 12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg);border-radius:4px;font-family:var(--display)}
+.sum .st.bad{border-color:var(--bad);color:var(--bad)}
+.rev{display:grid;gap:6px;font-size:.92rem;padding-left:18px;margin:0}
+
+/* Guía */
+.tbl{overflow-x:auto;border:2px solid var(--line);border-radius:12px;background:var(--surface);margin-top:12px}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+td.pp{font-weight:600;color:var(--accent)}
+.toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-weight:600;z-index:20;max-width:90vw;text-align:center}
+/* Juego */
+.gcard{background:var(--ink);color:var(--bg);border-radius:16px;padding:18px;display:grid;gap:14px;margin-bottom:18px}
+.gcard h2{color:var(--bg)}
+.gcard .eyebrow{color:var(--bg);opacity:.7}
+.gtop{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.xpbar{height:12px;background:rgba(255,255,255,.2);border-radius:99px;overflow:hidden}
+.xpbar i{display:block;height:100%;background:var(--mark);width:0;border-radius:99px}
+.gform{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.gform select{font:inherit;min-height:44px;border-radius:10px;border:2px solid var(--bg);background:var(--ink);color:var(--bg);padding:6px 10px;max-width:100%}
+.gform label{display:flex;gap:6px;align-items:center;font-size:.92rem}
+.btn.play{background:var(--mark);color:var(--mark-ink);border-color:var(--mark);font-family:var(--display);font-weight:800;font-size:1.1rem;padding:10px 22px}
+.btn.mute{background:transparent;color:var(--bg);border-color:var(--bg)}
+.hud{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:12px 0}
+.hud b{font-family:var(--display);font-size:1.3rem;font-variant-numeric:tabular-nums}
+.hearts{font-size:1.4rem;letter-spacing:3px;color:var(--bad)}
+.combo{font-family:var(--display);font-weight:800;color:var(--accent);min-width:5ch}
+.tbar{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:99px;overflow:hidden}
+.tbar i{display:block;height:100%;width:100%;background:var(--ok)}
+.tbar i.low{background:var(--bad)}
+.gq{margin-top:14px;position:relative}
+.gq .q{margin-top:0}
+.gfb{margin-top:14px;background:var(--surface);border:2px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+.pts{position:absolute;right:12px;top:-6px;font-family:var(--display);font-weight:800;font-size:1.4rem;color:var(--ok);pointer-events:none}
+.stars{font-size:2.4rem;color:var(--mark);letter-spacing:6px;text-shadow:0 0 0 var(--ink);-webkit-text-stroke:1px var(--ink)}
+.stars span.off{color:var(--soft)}
+.conf{position:fixed;top:-12px;width:10px;height:14px;z-index:30;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.6)}60%{transform:scale(1.15)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:no-preference){
+  .q,.card,.round{transition:border-color .15s}
+  .shake{animation:shake .35s}
+  .gfb,.pts{animation:rise .25s}
+  .popin{animation:pop .3s}
+  .tbar i{transition:width .1s linear}
+}
+@media (prefers-reduced-motion:reduce){.conf{display:none}}
+@media (max-width:480px){.q{grid-template-columns:1fr}.qn{display:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+/* ============ Lógica y datos (puro, sin DOM) ============ */
+function expand(s){
+  var m=s.match(/\[([^\]]*)\]|\{([^}]*)\}/);
+  if(!m) return [s];
+  var pre=s.slice(0,m.index), post=s.slice(m.index+m[0].length);
+  var alts=m[1]!==undefined?[m[1],'']:m[2].split('|');
+  var out=[];
+  alts.forEach(function(a){ expand(pre+a+post).forEach(function(x){out.push(x)}) });
+  return out;
+}
+function norm(s){
+  s=String(s).toLowerCase().replace(/[‘’`´]/g,"'");
+  s=s.replace(/(\w+)n't/g,'$1 not');
+  s=s.replace(/[.,?!;:"¿¡()]/g,'');
+  return s.replace(/\s+/g,' ').trim();
+}
+function accepted(spec){ return expand(spec).map(norm); }
+function gradeOne(spec,val){
+  var acc=accepted(spec), v=norm(val||''), ok=acc.indexOf(v)>=0, near='';
+  if(!ok&&v){
+    if(acc.indexOf(norm(v+' than'))>=0) near='Casi: te falta la palabra <b>than</b>.';
+    else if(acc.indexOf(norm('the '+v))>=0) near='Casi: te falta <b>the</b> al inicio.';
+    else if(acc.indexOf(norm(v+' not'))>=0) near='Casi: te falta <b>not</b>.';
+  }
+  return {ok:ok,near:near};
+}
+function shuffle(a){ a=a.slice(); for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+
+var VERBS=("begin|began|begun|empezar\nbecome|became|become|convertirse en\nbreak|broke|broken|romper\nbring|brought|brought|traer\nbuild|built|built|construir\nbuy|bought|bought|comprar\nchoose|chose|chosen|elegir\ncome|came|come|venir\ncut|cut|cut|cortar\ndo|did|done|hacer\ndrink|drank|drunk|beber\ndrive|drove|driven|manejar\neat|ate|eaten|comer\nfall|fell|fallen|caer\nfeel|felt|felt|sentir\nfind|found|found|encontrar\nforget|forgot|forgotten|olvidar\nget|got|got/gotten|conseguir\ngive|gave|given|dar\ngo|went|gone|ir\ngrow|grew|grown|crecer, cultivar\nhave|had|had|tener\nhear|heard|heard|oír\nkeep|kept|kept|guardar, mantener\nknow|knew|known|saber, conocer\nlose|lost|lost|perder\nmake|made|made|hacer, fabricar\nmeet|met|met|conocer a, reunirse\npay|paid|paid|pagar\nread|read|read|leer\nride|rode|ridden|montar\nrun|ran|run|correr\nsay|said|said|decir\nsee|saw|seen|ver\nsell|sold|sold|vender\nsend|sent|sent|enviar\nsing|sang|sung|cantar\nsleep|slept|slept|dormir\nspeak|spoke|spoken|hablar\nspend|spent|spent|gastar, pasar tiempo\ntake|took|taken|tomar, llevar\nteach|taught|taught|enseñar\ntell|told|told|decir, contar\nthink|thought|thought|pensar\nunderstand|understood|understood|entender\nwake|woke|woken|despertar\nwear|wore|worn|usar (ropa)\nwin|won|won|ganar\nwrite|wrote|written|escribir").split("\n").map(function(l){var p=l.split("|");return {b:p[0],p:p[1],pp:p[2],es:p[3]}});
+function ppSpec(v){ return v.pp.indexOf('/')>=0?'{'+v.pp.replace('/','|')+'}':v.pp; }
+
+var RULE_PP="<ul><li><b>Estructura:</b> have / has + participio. I, you, we, they → <b>have</b>. he, she, it, the manager, the company → <b>has</b>.</li><li><b>Negativo:</b> have not (haven't) / has not (hasn't) + participio.</li><li><b>Pregunta:</b> Have / Has + sujeto + participio?</li><li><b>Participio:</b> verbos regulares → -ed (visited, finished). Irregulares → tercera columna (go → gone, write → written).</li><li>Después de have/has <b>nunca</b> va el pasado simple: ✗ has gave → ✓ has given.</li><li>No combina con tiempo terminado (yesterday, last week, last year): ahí se usa pasado simple.</li><li>Si dos verbos comparten sujeto puedes repetir el auxiliar o no: has written and (has) sent.</li></ul>";
+
+var RAW=[
+{id:"comp",t:"Comparativos",d:"cold → colder than · important → more important than. Cuándo usar -er y cuándo more.",
+ rule:"<ul><li><b>1 sílaba:</b> adjetivo + -er + than → cold → colder than, high → higher than.</li><li><b>Consonante + y:</b> la y cambia a ier → heavy → heavier, healthy → healthier, cheap → cheaper.</li><li><b>Consonante-vocal-consonante:</b> se duplica la última letra → thin → thinner, big → bigger.</li><li><b>2 o más sílabas:</b> more + adjetivo + than → more important than, more expensive than.</li><li><b>Irregulares:</b> good → better than · bad → worse than.</li><li>Si no hay segundo elemento no lleva than: a more convenient location.</li></ul>",
+ secs:[{kind:"fill",ins:"Completa con la forma comparativa correcta (incluye than cuando haga falta).",items:[
+ ["In Canada, January is ___ March.",["colder than"],"cold tiene 1 sílaba: cold + er. Va than porque comparas dos meses."],
+ ["I think that good health is ___ money.",["more important than"],"important es larga (3 sílabas): more + adjetivo."],
+ ["I can't carry my suitcase. It's much ___ yours.",["heavier than"],"heavy termina en consonante + y: la y pasa a ier."],
+ ["I can afford to buy a new bike but not a new car. A car is ___ a bike.",["more expensive than"],"expensive es larga: more + adjetivo."],
+ ["You look ___ the last time I saw you. Have you lost weight?",["thinner than"],"thin termina en consonante-vocal-consonante: se duplica la n."],
+ ["I couldn't get a seat in the restaurant. It was ___ usual.",["more crowded than"],"crowded termina en -ed: se forma con more."],
+ ["Mountains are ___ hills.",["higher than"],"high tiene 1 sílaba: high + er."],
+ ["He got a very good mark on his exam. The exam was ___ he had expected.",["better than"],"good es irregular: good → better → best."],
+ ["You should go to the doctor. Your cold is ___ it was a few days ago.",["worse than"],"bad es irregular: bad → worse → worst."],
+ ["There is a lot of crime in the big cities. They are ___ the small town where I live.",["more dangerous than"],"dangerous es larga: more + adjetivo."],
+ ["I don't understand this lesson. It is ___ the last one we did.",["more difficult than"],"difficult tiene 3 sílabas: more + adjetivo."],
+ ["I can't study in this room. It's too noisy. I'm going to find a ___ this one.",["{quieter|more quiet} than"],"quiet admite las dos formas, pero quieter es la más común."],
+ ["Our apartment is far from everything. We want to move to a ___ location.",["more convenient"],"convenient es larga: more convenient. Aquí no hay than porque no comparas con nada."],
+ ["Orange juice is ___ sodas.",["healthier than"],"healthy termina en y: healthier."],
+ ["The store is having a great sale today. Most televisions are 25% ___ they were yesterday.",["cheaper than"],"cheap tiene 1 sílaba: cheap + er."],
+ ["The doctor told me that I can go back to work if I feel ___ yesterday.",["better than"],"good → better (irregular)."]
+ ]}]},
+
+{id:"sup",t:"Superlativos",d:"the coldest · the most boring. El mejor, el más, el peor.",
+ rule:"<ul><li><b>1 sílaba:</b> the + adjetivo + -est → the coldest, the longest, the highest. Si ya termina en e solo agrega st → large → the largest.</li><li><b>Consonante + y:</b> y → iest → the funniest, the luckiest, the easiest, the dirtiest, the scariest.</li><li><b>2 o más sílabas:</b> the most + adjetivo → the most boring, the most valuable.</li><li><b>Irregulares:</b> good → the best · bad → the worst.</li><li>Suele ir con <i>in/of</i> + grupo, o con <i>I've ever + participio</i>: the best movie I've ever seen.</li></ul>",
+ secs:[{kind:"fill",ins:"Completa con la forma superlativa (incluye the).",items:[
+ ["Yesterday was ___ day of the year. I almost froze to death walking home from school.",["the coldest"],"cold: 1 sílaba → the + cold + est."],
+ ["That was ___ movie I've ever seen. I almost walked out in the middle.",["the most boring"],"boring es larga: the most + adjetivo."],
+ ["Please give me your recipe. That is ___ cake I've ever eaten.",["the most delicious"],"delicious es larga: the most + adjetivo."],
+ ["Jerry is ___ student in our class. He gets the top grades in every course.",["the smartest"],"smart: 1 sílaba → the smartest."],
+ ["Bob told ___ story last night. I couldn't stop laughing.",["the funniest"],"funny termina en y: la y cambia a iest."],
+ ["Whales are ___ animals in the world.",["the largest"],"large ya termina en e: solo se agrega st."],
+ ["The Nile is ___ river in the world.",["the longest"],"long: 1 sílaba → the longest."],
+ ["Marie is ___ person I know. She has won the lottery four times!",["the luckiest"],"lucky termina en y: the luckiest."],
+ ["He is ___ speaker I have ever heard. Half the audience fell asleep during his speech.",["the worst"],"bad es irregular: the worst."],
+ ["Mount Everest is ___ mountain in the world.",["the highest"],"high: 1 sílaba → the highest."],
+ ["That is ___ painting in the art gallery. It's worth a million dollars.",["the most valuable"],"valuable es larga: the most + adjetivo."],
+ ["Bill Gates is one of ___ men in the world.",["the richest"],"rich: 1 sílaba → the richest."],
+ ["I finished the exercise in five minutes. It was ___ homework the teacher has ever given us.",["the easiest"],"easy termina en y: the easiest."],
+ ["Arthur hates to clean. He has ___ apartment I've ever seen.",["the dirtiest"],"dirty termina en y: the dirtiest."],
+ ["My dinner only cost $6.00. That must be ___ restaurant in town.",["the cheapest"],"cheap: 1 sílaba → the cheapest."],
+ ["I was afraid to turn off the lights last night. That was ___ show I've ever watched.",["the scariest"],"scary termina en y: the scariest."]
+ ]}]},
+
+{id:"past",t:"Pasado simple vs. continuo",d:"While I was walking, I saw… ¿Qué acción estaba en progreso y cuál la interrumpió?",
+ rule:"<ul><li><b>Past continuous</b> (was / were + verbo-ing): la acción larga que ya estaba en progreso, el \"fondo\" de la escena.</li><li><b>Past simple:</b> la acción corta, repentina o terminada que interrumpe.</li><li><b>while</b> + continuo (acción larga). <b>when</b> + simple (acción puntual) casi siempre.</li><li>Truco: pregúntate «¿qué estaba pasando?» → continuo. «¿Qué ocurrió de repente?» → simple.</li><li>Dos acciones una tras otra → las dos en simple: When the police arrived, the suspect ran.</li><li>Dos acciones largas al mismo tiempo → las dos en continuo.</li><li>Si una acción pasó antes de otra en el pasado → past perfect (had + participio).</li></ul>",
+ secs:[{kind:"fill",ins:"Completa con pasado simple o pasado continuo. Fíjate en cuál acción ya estaba en progreso.",items:[
+ ["The lights suddenly ___ (go) out while we ___ (have) dinner.",["went","were having"],"Cenar estaba en progreso (were having). El apagón fue repentino (went)."],
+ ["While I ___ (walk) home, I ___ (see) an old friend from university.",["was walking","saw"],"Caminar es la acción larga (while). Ver al amigo es el evento puntual."],
+ ["She ___ (break) her phone while she ___ (run) to catch the bus.",["broke","was running"],"Correr estaba en progreso. Romper el teléfono ocurrió en ese momento."],
+ ["The manager ___ (speak) to a client when the assistant ___ (bring) him the documents.",["was speaking","brought"],"Hablaba (en progreso) cuando llegó el asistente (interrupción)."],
+ ["When the police ___ (arrive), the suspect ___ (run) away.",["arrived","ran"],"Son dos acciones seguidas: llegó la policía y luego huyó. Ambas en pasado simple."],
+ ["We ___ (drive) through the countryside when we ___ (come) across a small village.",["were driving","came"],"Manejar duraba un rato; encontrar el pueblo fue un momento."],
+ ["While the students ___ (take) the exam, someone ___ (open) the classroom door.",["were taking","opened"],"Presentar el examen era la acción larga; abrir la puerta la interrumpió."],
+ ["I ___ (find) an interesting article while I ___ (look) through some old files.",["found","was looking"],"Buscar archivos (en progreso). Encontrar el artículo (puntual)."],
+ ["The company ___ (lose) an important client while it ___ (expand) into new markets.",["lost","was expanding"],"Expandirse era un proceso largo; perder al cliente ocurrió durante él."],
+ ["While she ___ (give) her presentation, one of the students ___ (ask) a difficult question.",["was giving","asked"],"La presentación estaba en curso; la pregunta la interrumpió."],
+ ["He ___ (fall) off his bicycle while he ___ (ride) down the hill.",["fell","was riding"],"Bajar la colina era lo que hacía; caerse fue el momento."],
+ ["When we ___ (get) to the restaurant, our friends ___ (already / eat).",["got","had {already eaten|eaten already}"],"Extra: comer pasó ANTES de que llegaran, así que se usa past perfect: had + participio."],
+ ["The researcher ___ (discover) an unexpected result while she ___ (conduct) the experiment.",["discovered","was conducting"],"Realizar el experimento (en progreso). Descubrir el resultado (puntual)."],
+ ["While they ___ (discuss) the contract, the lawyer ___ (bring) up a serious problem.",["were discussing","brought"],"Discutían (en progreso); el abogado mencionó el problema (puntual)."],
+ ["I ___ (realize) that I had forgotten my passport while I ___ (wait) at the airport.",["realized","was waiting"],"Esperar era lo que hacía; darse cuenta fue repentino."],
+ ["The customs officers ___ (inspect) the container when they ___ (find) several undeclared products.",["were inspecting","found"],"Inspeccionar (en progreso); encontrar (puntual)."],
+ ["While my brother ___ (sleep), I ___ (hear) a strange noise downstairs.",["was sleeping","heard"],"Dormir es la acción larga; oír el ruido es el evento."],
+ ["The teacher ___ (enter) the classroom while the students ___ (talk) about the assignment.",["entered","were talking"],"Hablaban cuando él entró: entrar es el evento puntual."],
+ ["We ___ (have) a conversation when she suddenly ___ (tell) me the truth.",["were having","told"],"suddenly marca el evento repentino (simple); la conversación ya estaba en curso."],
+ ["While the workers ___ (carry) the equipment, one of the boxes ___ (fall) to the ground.",["were carrying","fell"],"Cargar era la acción larga; la caída fue puntual."],
+ ["When the storm ___ (begin), we ___ (drive) along the coast.",["began","were driving"],"Ya íbamos manejando (en progreso) cuando la tormenta empezó (puntual)."],
+ ["While the CEO ___ (explain) the new strategy, several employees ___ (take) notes.",["was explaining","were taking"],"Dos acciones largas al mismo tiempo: las dos en continuo."],
+ ["The journalist ___ (interview) the politician when the politician suddenly ___ (say) something unexpected.",["was interviewing","said"],"La entrevista ya estaba en marcha; decir algo inesperado la interrumpió."],
+ ["While I ___ (look) for my keys, I ___ (come) across an old photograph.",["was looking","came"],"Buscar (en progreso); encontrar la foto (puntual)."],
+ ["The passengers ___ (wait) at the airport when they ___ (hear) an announcement about the cancelled flight.",["were waiting","heard"],"Esperaban (en progreso); escuchar el anuncio fue puntual."],
+ ["When the accident ___ (happen), the driver ___ (go) to work.",["happened","was going"],"Iba camino al trabajo (en progreso) cuando ocurrió el accidente."],
+ ["She ___ (write) an email when her computer suddenly ___ (stop) working.",["was writing","stopped"],"Escribir (en progreso); la computadora se detuvo de repente."],
+ ["While we ___ (discuss) the problem, our professor ___ (give) us an interesting suggestion.",["were discussing","gave"],"Discutir (en progreso); la sugerencia fue puntual."],
+ ["The engineers ___ (test) the new system when they ___ (notice) a serious technical problem.",["were testing","noticed"],"Probar el sistema (en progreso); notar el problema (puntual)."],
+ ["When I ___ (open) the door, my roommates ___ (have) dinner in the kitchen.",["opened","were having"],"Abrir la puerta fue el momento; cenar ya estaba pasando."],
+ ["While the customs officer ___ (inspect) the cargo, he ___ (find) several undeclared items.",["was inspecting","found"],"Inspeccionar es el proceso; encontrar los artículos es el evento."],
+ ["The ship ___ (arrive) at the port while the workers ___ (unload) another vessel.",["arrived","were unloading"],"Descargar otro barco estaba en curso; el barco llegó en ese momento."],
+ ["As the customs agent ___ (review) the documents, he ___ (notice) an incorrect invoice.",["was reviewing","noticed"],"as funciona como while: revisar (en progreso), notar (puntual)."],
+ ["While the company ___ (negotiate) the contract, the buyer ___ (request) a lower price.",["was negotiating","requested"],"Negociar (proceso); pedir un precio menor (evento)."],
+ ["The containers ___ (leave) the terminal while the port workers ___ (repair) the loading equipment.",["left","were repairing"],"Reparar el equipo estaba en curso; los contenedores salieron."],
+ ["As the logistics manager ___ (check) the delivery schedule, the shipping company ___ (send) an email about a delay.",["was checking","sent"],"Revisar el calendario (en progreso); el correo llegó (puntual)."],
+ ["The vessel ___ (cross) the Pacific Ocean when the captain ___ (receive) an emergency message.",["was crossing","received"],"Cruzar el océano duraba días; el mensaje llegó en un momento."],
+ ["The delivery truck ___ (break) down while it ___ (transport) goods to the distribution center.",["broke","was transporting"],"Transportar (en progreso); la avería (puntual)."],
+ ["The importer ___ (discover) a damaged package while he ___ (check) the merchandise.",["discovered","was checking"],"Revisar la mercancía (en progreso); descubrir el paquete (puntual)."],
+ ["While the shipping company ___ (load) the containers, the port supervisor ___ (give) instructions to the workers.",["was loading","gave"],"Cargar contenedores (en progreso); el supervisor dio instrucciones (evento)."]
+ ]}]},
+
+{id:"verbs",t:"Verbos irregulares",d:"Participio y pasado simple de 49 verbos. La base de todo el present perfect.",
+ rule:"<ul><li>Cada verbo irregular tiene tres formas: base → <b>pasado simple</b> → <b>participio</b> (go → went → gone).</li><li>El pasado simple se usa para hechos terminados (I went yesterday).</li><li>El participio se usa en present perfect (I have gone) y con have/has/had.</li><li>Cuidado: <b>read</b> se escribe igual en las tres formas, pero el pasado y el participio se pronuncian «red».</li><li>get tiene dos participios válidos: got (Reino Unido) y gotten (Estados Unidos).</li><li>La tabla completa está en la Guía rápida.</li></ul>",
+ secs:[
+ {kind:"fill",ins:"Escribe el PARTICIPIO (tercera columna).",items:VERBS.map(function(v){return [v.b+" ("+v.es+") → participio: ___",[ppSpec(v)],v.b+" → "+v.p+" → "+v.pp+". Es irregular: hay que memorizarlo."]})},
+ {kind:"fill",ins:"Escribe el PASADO SIMPLE (segunda columna).",items:VERBS.map(function(v){return [v.b+" ("+v.es+") → pasado simple: ___",[v.p],v.b+" → "+v.p+" → "+v.pp+". Es irregular: hay que memorizarlo."]})}
+ ]},
+
+{id:"pp1",t:"Present perfect: completa",d:"I have eaten, but I haven't drunk. Afirmativo y negativo con el verbo entre paréntesis.",rule:RULE_PP,
+ secs:[
+ {kind:"fill",ins:"Completa con el present perfect. Si dice (not), usa la forma negativa.",items:[
+ ["I ___ (eat) too much this week, but I ___ (not/drink) enough water.",["have eaten","have not drunk"],"eat → eaten · drink → drunk (no «drank»)."],
+ ["She ___ (go) to the gym twice, but she ___ (not/do) her homework.",["has gone","has not done"],"she → has. go → gone · do → done."],
+ ["They ___ (see) that movie, but they ___ (not/tell) us about it.",["have seen","have not told"],"see → seen · tell → told."],
+ ["We ___ (take) many photos and ___ (make) a short video.",["have taken","have made"],"take → taken · make → made."],
+ ["He ___ (write) three emails, but he ___ (not/send) them yet.",["has written","has not sent"],"write → written · send → sent. he → has."],
+ ["I ___ (buy) a new jacket, but I ___ (not/wear) it.",["have bought","have not worn"],"buy → bought · wear → worn."],
+ ["She ___ (break) her glasses and ___ (lose) her keys.",["has broken","has lost"],"break → broken · lose → lost."],
+ ["They ___ (come) early, but they ___ (not/bring) any food.",["have come","have not brought"],"come → come (igual que la base) · bring → brought."],
+ ["We ___ (begin) the project, but we ___ (not/finish) it.",["have begun","have not finished"],"begin → begun. finish es regular: finished."],
+ ["He ___ (forget) his password and ___ (not/find) a solution.",["has forgotten","has not found"],"forget → forgotten · find → found."],
+ ["I ___ (read) two books, but I ___ (not/write) the report.",["have read","have not written"],"read → read (se pronuncia «red») · write → written."],
+ ["She ___ (meet) my cousin, but she ___ (not/remember) his name.",["has met","has not remembered"],"meet → met. remember es regular: remembered."],
+ ["They ___ (build) a website, but they ___ (not/sell) anything yet.",["have built","have not sold"],"build → built · sell → sold."],
+ ["We ___ (find) the answer and ___ (understand) the lesson better.",["have found","have understood"],"find → found · understand → understood."],
+ ["He ___ (run) every day, but he ___ (not/feel) better.",["has run","has not felt"],"run → run (igual que la base) · feel → felt."],
+ ["I ___ (hear) that song before and ___ (sing) it many times.",["have heard","have sung"],"hear → heard · sing → sung (no «sang»)."],
+ ["She ___ (drive) to work all week, but she ___ (not/spend) much money.",["has driven","has not spent"],"drive → driven · spend → spent."],
+ ["They ___ (win) the game, but they ___ (not/become) champions yet.",["have won","have not become"],"win → won · become → become."],
+ ["We ___ (keep) the secret and ___ (not/tell) anyone.",["have kept","have not told"],"keep → kept · tell → told."],
+ ["He ___ (grow) a beard, but he ___ (not/cut) his hair.",["has grown","has not cut"],"grow → grown · cut → cut (no cambia)."]
+ ]},
+ {kind:"fill",ins:"Present perfect con verbos REGULARES (participio = verbo + ed).",items:[
+ ["My friend ___ (visit) the museum twice.",["has visited"],"My friend = he/she → has. visit → visited."],
+ ["The students ___ (finish) their homework.",["have finished"],"The students = they → have."],
+ ["My family ___ (travel) to three different countries.",["has {traveled|travelled}"],"family se trata como singular → has. En inglés americano: traveled; británico: travelled."],
+ ["The school ___ (organize) several cultural events this year.",["has {organized|organised}"],"The school = it → has."],
+ ["My English teacher ___ (explain) the lesson again.",["has explained"],"teacher = he/she → has."],
+ ["Our neighbors ___ (paint) their house recently.",["have painted"],"neighbors es plural → have."],
+ ["The company ___ (change) its schedule this month.",["has changed"],"change ya termina en e: solo se agrega d."],
+ ["My parents ___ (watch) that movie three times.",["have watched"],"parents es plural → have."],
+ ["The soccer team ___ (practice) a lot this week.",["has {practiced|practised}"],"team = singular → has."],
+ ["My classmates ___ (study) English for several years.",["have studied"],"study → studied (consonante + y → ied)."]
+ ]}
+ ]},
+
+{id:"pp2",t:"Present perfect: preguntas y negativos",d:"Have you spoken…? · She has not visited… Auxiliar al frente y negación.",rule:RULE_PP,
+ secs:[
+ {kind:"fill",ins:"Completa cada pregunta con have/has y el participio del verbo.",items:[
+ ["___ you ___ (speak) to your teacher?",["Have","spoken"],"you → Have. speak → spoken."],
+ ["___ your sister ___ (finish) her homework?",["Has","finished"],"your sister = she → Has."],
+ ["___ your parents ___ (visit) another country?",["Have","visited"],"parents = they → Have."],
+ ["___ the students ___ (understand) the instructions?",["Have","understood"],"students = they → Have. understand → understood."],
+ ["___ your friend ___ (see) this movie before?",["Has","seen"],"your friend = he/she → Has. see → seen."],
+ ["___ the company ___ (pay) its fees?",["Has","paid"],"company = it → Has. pay → paid."],
+ ["___ they ___ (eat) at this restaurant?",["Have","eaten"],"eat → eaten."],
+ ["___ your teacher ___ (give) you the results?",["Has","given"],"give → given (no «gave»)."],
+ ["___ your classmates ___ (study) for the exam?",["Have","studied"],"study → studied."],
+ ["___ the school ___ (write) an article?",["Has","written"],"write → written."]
+ ]},
+ {kind:"fill",ins:"Cambia cada oración a NEGATIVO del present perfect (has not / have not + participio).",items:[
+ ["She has visited the new restaurant. → She ___ the new restaurant.",["has not visited"],"Negativo: has not + participio. Puedes escribir hasn't."],
+ ["We have seen that movie before. → We ___ that movie before.",["have not seen"],"have not + seen."],
+ ["My brother has eaten breakfast. → My brother ___ breakfast.",["has not eaten"],"has not + eaten."],
+ ["They have finished the project. → They ___ the project.",["have not finished"],"have not + finished."],
+ ["The teacher has given us the homework. → The teacher ___ us the homework.",["has not given"],"has not + given."],
+ ["My parents have bought a new car. → My parents ___ a new car.",["have not bought"],"have not + bought."],
+ ["The students have understood the instructions. → The students ___ the instructions.",["have not understood"],"have not + understood."],
+ ["Our team has won the competition. → Our team ___ the competition.",["has not won"],"team → has not + won."],
+ ["I have written the email. → I ___ the email.",["have not written"],"have not + written."],
+ ["The manager has spoken to the employees. → The manager ___ to the employees.",["has not spoken"],"The manager = he/she → has not + spoken."]
+ ]}
+ ]},
+
+{id:"pp3",t:"Reescribe en present perfect",d:"Pasa oraciones simples y con (Affirmative), (Negative) o (Interrogative) al present perfect.",
+ rule:RULE_PP+"<p><b>Ojo con las hojas:</b> varias oraciones traen last year, yesterday o last week. Esas palabras indican tiempo terminado y no van con present perfect. Aquí las acepto con o sin ellas, pero la versión más correcta las quita.</p>",
+ secs:[
+ {kind:"write",ins:"Reescribe cada oración en present perfect (afirmativo).",items:[
+ ["I visit the museum.",["I have visited the museum"],"I → have. visit → visited."],
+ ["She finishes her homework.",["She has finished her homework"],"She → has. finishes → finished."],
+ ["They drive the new car.",["They have driven the new car"],"drive → driven (no «drove»)."],
+ ["My brother finds a very good restaurant.",["My brother has found a very good restaurant"],"find → found."],
+ ["We travel to another country.",["We have {traveled|travelled} to another country"],"travel → traveled / travelled."],
+ ["The teacher gives us the instructions.",["The teacher has given us the instructions"],"give → given (no «gave»)."],
+ ["My parents buy a new computer.",["My parents have bought a new computer"],"buy → bought."],
+ ["The students think their rules.",["The students have thought their rules"],"think → thought. (La frase es rara, pero el ejercicio pide el verbo tal cual.)"],
+ ["My friend falls to the floor.",["My friend has fallen to the floor"],"fall → fallen (no «fell»)."],
+ ["The company knows its schedule.",["The company has known its schedule"],"know → known."]
+ ]},
+ {kind:"write",ins:"Reescribe en present perfect siguiendo la instrucción entre paréntesis.",items:[
+ ["My brother lost his keys. (Negative)",["My brother has not lost his keys"],"Negativo: has not + lost."],
+ ["The tourists traveled to Italy last year. (Interrogative)",["Have the tourists {traveled|travelled} to Italy{| last year}"],"Pregunta: Have + sujeto + participio. Ojo: last year es tiempo terminado y con present perfect lo correcto es quitarlo."],
+ ["Her cousin finished his homework. (Affirmative)",["Her cousin has finished his homework"],"Afirmativo: has + finished."],
+ ["Our neighbors watched that movie yesterday. (Negative)",["Our neighbors have not watched that movie{| yesterday}"],"Negativo: have not + watched. yesterday no va con present perfect."],
+ ["The author wrote three books. (Interrogative)",["Has the author written three books"],"Pregunta: Has + the author + written. write → written."],
+ ["My best friend broke his phone. (Negative)",["My best friend has not broken his phone"],"break → broken."],
+ ["The teacher gave the students extra homework. (Affirmative)",["The teacher has given the students extra homework"],"give → given."],
+ ["My grandparents ate sushi for the first time. (Interrogative)",["Have my grandparents eaten sushi for the first time"],"grandparents = they → Have. eat → eaten."],
+ ["Her mother bought a new car. (Negative)",["Her mother has not bought a new car"],"buy → bought. her mother = she → has."],
+ ["The musicians saw a famous actor in the city. (Affirmative)",["The musicians have seen a famous actor in the city"],"see → seen."],
+ ["My classmates studied French in school. (Interrogative)",["Have my classmates studied French in school"],"classmates = they → Have."],
+ ["The secretary forgot my appointment. (Negative)",["The secretary has not forgotten my appointment"],"forget → forgotten."],
+ ["The baby cried all night. (Affirmative)",["The baby has cried all night"],"cry → cried (y → ied)."],
+ ["The photographer took a lot of photos on vacation. (Negative)",["The photographer has not taken a lot of {photos|photographs} on vacation"],"take → taken."],
+ ["My cat slept for ten hours. (Interrogative)",["Has my cat slept for ten hours"],"sleep → slept. my cat = it → Has."],
+ ["The athlete ran five kilometers. (Affirmative)",["The athlete has run five {kilometers|kilometres}"],"run → run (el participio es igual a la base)."],
+ ["Our relatives visited us last week. (Negative)",["Our relatives have not visited us{| last week}"],"relatives = they → have not. last week no va con present perfect."],
+ ["The police officer found a lost dog. (Interrogative)",["Has the police officer found a lost dog"],"find → found."],
+ ["My sister read an interesting book. (Negative)",["My sister has not read an interesting book"],"read → read."]
+ ]}
+ ]},
+
+{id:"pp4",t:"Cambia oraciones combinadas",d:"I eat… and drink… → I have eaten… and (have) drunk… Dos verbos por oración.",
+ rule:RULE_PP+"<p>En las oraciones con <b>and</b> puedes repetir el auxiliar (has gone and has done) o escribirlo una sola vez (has gone and done). Las dos son correctas.</p>",
+ secs:[{kind:"write",ins:"Cambia cada oración a present perfect. Mantén afirmativo, negativo o pregunta según el original.",items:[
+ ["I eat a lot of fast food and drink soda every day.",["I have eaten a lot of fast food and [have ]drunk soda every day"],"eat → eaten · drink → drunk."],
+ ["She goes to the gym and does yoga on weekends.",["She has {gone|been} to the gym and [has ]done yoga on weekends"],"go → gone · do → done."],
+ ["They don't see their grandparents and don't call them often.",["They have not seen their grandparents and have not called them often"],"Negativo: have not + participio, en las dos partes."],
+ ["We take the bus and arrive at school at 8 a.m.",["We have taken the bus and [have ]arrived at school at 8 am"],"take → taken · arrive → arrived."],
+ ["He doesn't write emails and doesn't send messages.",["He has not written emails and has not sent messages"],"He → has not. write → written · send → sent."],
+ ["I read books and learn new words every week.",["I have read books and [have ]{learned|learnt} new words every week"],"read → read · learn → learned/learnt."],
+ ["She breaks the rules and forgets her homework.",["She has broken the rules and [has ]forgotten her homework"],"break → broken · forget → forgotten."],
+ ["They build houses and sell furniture.",["They have built houses and [have ]sold furniture"],"build → built · sell → sold."],
+ ["We don't choose healthy food and don't make good decisions.",["We have not chosen healthy food and have not made good decisions"],"choose → chosen · make → made."],
+ ["He runs in the park and feels happy.",["He has run in the park and [has ]felt happy"],"run → run · feel → felt."],
+ ["Do you eat vegetables and drink enough water?",["Have you eaten vegetables and [have you ]drunk enough water"],"Pregunta: Have you + participio."],
+ ["Does she drive to work and spend a lot of money?",["Has she driven to work and [has she ]spent a lot of money"],"She → Has. drive → driven · spend → spent."],
+ ["Do they win matches and become champions?",["Have they won matches and [have they ]become champions"],"win → won · become → become."],
+ ["Does he take pictures and make videos?",["Has he taken pictures and [has he ]made videos"],"He → Has. take → taken · make → made."],
+ ["I don't keep secrets and don't tell lies.",["I have not kept secrets and have not told lies"],"keep → kept · tell → told."],
+ ["She sings in the choir and teaches music.",["She has sung in the choir and [has ]taught music"],"sing → sung · teach → taught."],
+ ["They don't go to bed early and don't wake up on time.",["They have not gone to bed early and have not {woken|waked} up on time"],"go → gone · wake → woken."],
+ ["We find interesting places and take photos.",["We have found interesting places and [have ]taken photos"],"find → found · take → taken."],
+ ["Does he grow vegetables and cook dinner?",["Has he grown vegetables and [has he ]cooked dinner"],"grow → grown · cook → cooked."],
+ ["I meet new people and make friends easily.",["I have met new people and [have ]made friends easily"],"meet → met · make → made."]
+ ]}]},
+
+{id:"pp5",t:"Present perfect en comercio exterior",d:"Vocabulario de aduanas, proveedores y envíos. Completa y reescribe.",rule:RULE_PP,
+ secs:[
+ {kind:"fill",ins:"Pon los verbos entre paréntesis en present perfect con el auxiliar correcto.",items:[
+ ["Our company ___ (sign) the agreement and ___ (send) the first shipment.",["has signed","has sent"],"company = it → has. sign → signed · send → sent."],
+ ["We ___ (not / receive) the advance payment and ___ (not / get) any confirmation yet.",["have not received","have not {got|gotten}"],"get → got (UK) o gotten (US)."],
+ ["___ you ___ (check) the invoice and ___ (contact) the supplier?",["Have","checked","contacted"],"Pregunta con you → Have. Ambos verbos son regulares."],
+ ["The logistics team ___ (make) an error and ___ (forget) to attach the documents.",["has made","has forgotten"],"team = it → has. make → made · forget → forgotten."],
+ ["They ___ (not / pay) the customs duties and ___ (not / provide) the correct forms.",["have not paid","have not provided"],"pay → paid. provide → provided."],
+ ["The company ___ (build) a new warehouse and ___ (buy) new machinery.",["has built","has bought"],"build → built · buy → bought."],
+ ["She ___ (write) to several clients and ___ (arrange) two meetings so far.",["has written","has arranged"],"write → written. arrange → arranged."],
+ ["We ___ (take) many orders this month but ___ (not / deliver) all of them yet.",["have taken","have not delivered"],"take → taken."],
+ ["___ the manager ___ (speak) to the board and ___ (make) a final decision?",["Has","spoken","made"],"manager → Has. speak → spoken · make → made."],
+ ["They ___ (find) a new distributor and ___ (begin) negotiations.",["have found","have begun"],"find → found · begin → begun."],
+ ["The finance department ___ (cut) costs and ___ (improve) cash flow.",["has cut","has improved"],"cut → cut (no cambia)."],
+ ["We ___ (not / choose) a shipping company and ___ (not / send) the goods yet.",["have not chosen","have not sent"],"choose → chosen · send → sent."],
+ ["___ you ___ (see) the latest market report and ___ (read) the analysis?",["Have","seen","read"],"see → seen · read → read."],
+ ["The company ___ (grow) rapidly and ___ (become) more competitive.",["has grown","has become"],"grow → grown · become → become."],
+ ["They ___ (not / meet) the deadline and ___ (lose) an important client.",["have not met","have lost"],"meet → met · lose → lost."],
+ ["She ___ (take) responsibility and ___ (solve) the problem.",["has taken","has solved"],"take → taken. solve → solved."],
+ ["___ the supplier ___ (reduce) prices and ___ (offer) better terms?",["Has","reduced","offered"],"supplier → Has. Verbos regulares."],
+ ["We ___ (not / make) any changes and ___ (keep) the original contract.",["have not made","have kept"],"make → made · keep → kept."],
+ ["The sales team ___ (win) a new contract and ___ (increase) exports.",["has won","has increased"],"win → won. increase → increased."],
+ ["I ___ (not / go) to the trade fair and ___ (not / see) the new products.",["have not gone","have not seen"],"go → gone · see → seen."]
+ ]},
+ {kind:"write",ins:"Reescribe en present perfect. Respeta el sentido: afirmativo, negativo o pregunta.",items:[
+ ["They export goods to Asia but they do not export to Europe.",["They have exported goods to Asia but they have not exported to Europe"],"export → exported. Negativo: have not + exported."],
+ ["The company opens branches in Germany and hires local staff.",["The company has opened branches in Germany and [has ]hired local staff"],"company → has."],
+ ["We do not sign contracts with unreliable suppliers and we do not accept risky conditions.",["We have not signed contracts with unreliable suppliers and we have not accepted risky conditions"],"Negativo en ambas partes."],
+ ["She writes reports and sends them to management.",["She has written reports and [has ]sent them to management"],"write → written · send → sent."],
+ ["Do they deliver the goods on time and provide tracking information?",["Have they delivered the goods on time and [have they ]provided tracking information"],"Pregunta con they → Have."],
+ ["The manager does not make quick decisions and does not inform the team immediately.",["The manager has not made quick decisions and has not informed the team immediately"],"manager = he/she → has not (no «haven't»)."],
+ ["Do you check the exchange rates and compare prices regularly?",["Have you checked the exchange rates and [have you ]compared prices regularly"],"check → checked · compare → compared."],
+ ["They take large orders but they do not accept small ones.",["They have taken large orders but they have not accepted small ones"],"take → taken."],
+ ["The company builds warehouses abroad and invests in new technology.",["The company has built warehouses abroad and [has ]invested in new technology"],"build → built."],
+ ["Does she negotiate better prices and reduce costs?",["Has she negotiated better prices and [has she ]reduced costs"],"she → Has."],
+ ["We choose reliable partners but we do not choose the cheapest option.",["We have chosen reliable partners but we have not chosen the cheapest option"],"choose → chosen."],
+ ["Do they attend international trade fairs and meet new clients?",["Have they attended international trade fairs and [have they ]met new clients"],"attend → attended · meet → met."],
+ ["The finance department does not approve the budget and does not release the funds.",["The finance department has not approved the budget and has not released the funds"],"department = it → has not (no «haven't»)."],
+ ["He writes emails but he does not call the clients.",["He has written emails but he has not called the clients"],"write → written."],
+ ["Do you review the contract and check the payment terms?",["Have you reviewed the contract and [have you ]checked the payment terms"],"Pregunta con you → Have."],
+ ["They do not solve the problem and they do not offer compensation.",["They have not solved the problem and they have not offered compensation"],"Negativo en ambas partes."],
+ ["The company increases production and expands into new markets.",["The company has increased production and [has ]expanded into new markets"],"Verbos regulares."],
+ ["Does the supplier send the invoice and confirm the shipment?",["Has the supplier sent the invoice and [has the supplier ]confirmed the shipment"],"send → sent · confirm → confirmed."],
+ ["We do not take risks and we do not ignore market changes.",["We have not taken risks and we have not ignored market changes"],"take → taken."],
+ ["She prepares the documents and submits them to customs.",["She has prepared the documents and [has ]submitted them to customs"],"prepare → prepared · submit → submitted."]
+ ]}
+ ]},
+
+{id:"speak",t:"Speaking: Find someone / Have you ever",d:"Cómo preguntar en la actividad oral y cómo responder. Opción múltiple.",
+ rule:"<ul><li><b>Find someone who is taller than you</b> → pregunta: <i>Are you taller than me?</i> (verbo to be) o <i>Do you wake up earlier than me?</i> (otros verbos, con do/does y el verbo sin -s).</li><li><b>Find the most…</b> → pregunta: <i>Who is the most talkative person in the classroom?</i></li><li>Para tener algo: <i>Who has the longest hair?</i> · <i>Do you have a bigger backpack than me?</i></li><li><b>Have you ever + participio?</b> → <i>Have you ever lost your phone?</i></li><li>Respuesta corta con have: <i>Yes, I have. / No, I haven't.</i> Nunca «Yes, I did».</li><li>Los detalles van en <b>pasado simple</b>: <i>Yes, I have. I lost it last month.</i></li><li><b>ever</b> va en preguntas; <b>never</b> en frases afirmativas con sentido negativo: I have never been to Japan.</li></ul>",
+ secs:[
+ {kind:"mc",ins:"Actividad «Find someone who…». Elige la pregunta correcta para hacerle a un compañero.",items:[
+ ["Find someone who is taller than you.",["Are you taller than me?","Are you more tall than me?","Do you taller than me?","Are you tallest than me?"],"tall es corta: taller than. Con adjetivos se usa el verbo to be (Are you…)."],
+ ["Find someone who wakes up earlier than you.",["Do you wake up earlier than me?","Are you wake up earlier than me?","Do you woke up earlier than me?","Do you wake up more early than me?"],"Con un verbo de acción usas Do you + verbo base. early → earlier (y → ier)."],
+ ["Find someone who goes to bed later than you.",["Do you go to bed later than me?","Do you goes to bed later than me?","Are you go to bed later than me?","Do you go to bed more late than me?"],"Después de Do you el verbo va sin -s: go. late → later."],
+ ["Find someone who studies harder than you.",["Do you study harder than me?","Do you studies harder than me?","Do you study more hard than me?","Do you study hardest than me?"],"hard es corta: harder. Do you + study (sin -ies)."],
+ ["Find someone who is more patient than you.",["Are you more patient than me?","Are you patienter than me?","Are you more patient that me?","Do you more patient than me?"],"patient es larga: more patient. La comparación usa than, no that."],
+ ["Find someone who has a better memory than you.",["Do you have a better memory than me?","Do you have a gooder memory than me?","Do you have a more good memory than me?","Are you have a better memory than me?"],"good es irregular: better. Tener = Do you have."],
+ ["Find someone who speaks English better than you.",["Do you speak English better than me?","Do you speak English more good than me?","Do you speaks English better than me?","Are you speak English better than me?"],"Aquí better es el adverbio de well. Do you speak (sin -s)."],
+ ["Find someone who writes faster than you.",["Do you write faster than me?","Do you write more fast than me?","Do you writes faster than me?","Do you write fastest than me?"],"fast es corta: faster."],
+ ["Find someone who has a bigger backpack than you.",["Do you have a bigger backpack than me?","Do you have a more big backpack than me?","Do you has a bigger backpack than me?","Are you have a bigger backpack than me?"],"big: se duplica la g → bigger."],
+ ["Find in the classroom the most talkative person.",["Who is the most talkative person in the classroom?","Who is the talkativest person in the classroom?","Who is most talkative person in the classroom?","Who is the more talkative person in the classroom?"],"talkative es larga: the most talkative. El superlativo lleva the."],
+ ["Find in the classroom the funniest person.",["Who is the funniest person in the classroom?","Who is the funnier person in the classroom?","Who is funniest person in the classroom?","Who is the most funnier person in the classroom?"],"funny → the funniest (y → iest). funnier es comparativo."],
+ ["Find in the classroom the most organized person.",["Who is the most organized person in the classroom?","Who is the organizedest person in the classroom?","Who is the most organizeder person in the classroom?","Who is the more organized person in the classroom?"],"organized es larga: the most organized."],
+ ["Find in the classroom the student with the longest hair.",["Who has the longest hair in the classroom?","Who has the most long hair in the classroom?","Who have the longest hair in the classroom?","Who is the longest hair in the classroom?"],"Con «tener» usa has. long → the longest."],
+ ["Find in the classroom the student with the biggest shoes.",["Who has the biggest shoes in the classroom?","Who has the bigger shoes in the classroom?","Who has the most big shoes in the classroom?","Who is the biggest shoes in the classroom?"],"big → the biggest (se duplica la g)."],
+ ["Find in the classroom the person with the best drawing skills.",["Who has the best drawing skills?","Who has the goodest drawing skills?","Who has the most good drawing skills?","Who has the better drawing skills?"],"good → the best (irregular)."],
+ ["Find in the classroom the most confident speaker.",["Who is the most confident speaker in the classroom?","Who is the confidentest speaker in the classroom?","Who is the more confident speaker in the classroom?","Who is most confident speaker in the classroom?"],"confident es larga: the most confident."]
+ ]},
+ {kind:"mc",ins:"Actividad «Have you ever…?». Elige la opción correcta.",items:[
+ ["¿Cuál pregunta está bien escrita?",["Have you ever stayed up all night?","Did you ever stayed up all night?","Have you ever stay up all night?","Do you ever stayed up all night?"],"Have you ever + participio. stay es regular: stayed."],
+ ["Have you ever lost something important? Respuesta corta afirmativa:",["Yes, I have.","Yes, I did.","Yes, I lost.","Yes, I do."],"Se contesta con el mismo auxiliar de la pregunta: have."],
+ ["Have you ever met someone famous? Respuesta corta negativa:",["No, I haven't.","No, I didn't.","No, I don't.","No, I hasn't."],"I → haven't (no hasn't, que es para he/she/it)."],
+ ["Yes, I have. I ___ my phone at school last month.",["lost","have lost","was losing","lose"],"Con un momento concreto del pasado (last month) los detalles van en pasado simple."],
+ ["Have you ever been to a sleepover? Respuesta completa:",["Yes, I have. I went to one last summer.","Yes, I have. I have gone to one last summer.","Yes, I did. I went to one last summer.","Yes, I went."],"Respuesta corta con have + detalle en pasado simple (last summer)."],
+ ["A: Have you ever skipped a class? B: Yes, I have. A: ___",["When did you skip it?","When have you skipped it?","When do you skipped it?","When did you skipped it?"],"Para preguntar cuándo fue, se usa pasado simple: When did you + verbo base."],
+ ["Has she ever forgotten her homework? Respuesta corta afirmativa:",["Yes, she has.","Yes, she have.","Yes, she did.","Yes, she is."],"she → has."],
+ ["I have ___ been to Japan. (Nunca)",["never","ever","not","no"],"never = nunca en frases afirmativas. ever se usa en preguntas."],
+ ["Have you ___ tried sushi?",["ever","yesterday","last night","ago"],"ever (alguna vez) va en preguntas de experiencia. yesterday, last night y ago no combinan con present perfect."],
+ ["¿Cuál oración es correcta?",["I saw that movie yesterday.","I have seen that movie yesterday.","I have saw that movie yesterday.","I seen that movie yesterday."],"yesterday exige pasado simple: saw. Y después de have se usa seen, nunca saw."],
+ ["¿Cómo se dice «He tenido una discusión con mi mejor amigo»?",["I have had an argument with my best friend.","I have an argument with my best friend.","I had have an argument with my best friend.","I am having an argument with my best friend."],"have + had (participio de have)."],
+ ["¿Cómo se pregunta «¿Alguna vez has enviado un mensaje a la persona equivocada?»",["Have you ever sent a message to the wrong person?","Did you ever sent a message to the wrong person?","Have you ever send a message to the wrong person?","Do you ever sent a message to the wrong person?"],"send → sent (participio irregular)."],
+ ["¿Cuál es correcta?",["Have you ever met someone famous?","Have you ever meet someone famous?","Do you ever met someone famous?","Has you ever met someone famous?"],"meet → met. you siempre va con have, no has."]
+ ]}
+ ]}
+];
+
+var MODS=RAW.map(function(m){
+  var items=[], n=0;
+  m.secs.forEach(function(s){
+    s.items.forEach(function(it){
+      var id=m.id+"-"+n; n++;
+      if(s.kind==="mc") items.push({id:id,mod:m,kind:"mc",ins:s.ins,q:it[0],opts:it[1],note:it[2]||"",n:n});
+      else items.push({id:id,mod:m,kind:s.kind,ins:s.ins,text:it[0],specs:it[1],note:it[2]||"",n:n});
+    });
+  });
+  return {id:m.id,t:m.t,d:m.d,rule:m.rule,items:items};
+});
+var ALL=[]; MODS.forEach(function(m){ m.items.forEach(function(i){ i.modT=m.t; i.rule=m.rule; ALL.push(i); }); });
+
+function gradeFill(item,vals){ return item.specs.map(function(sp,i){ return gradeOne(sp,vals[i]); }); }
+function answerOf(item){ return item.specs.map(function(sp){ return expand(sp)[0]; }); }
+</script>
+
+<script>
+/* ============ Sonido ============ */
+var AC=null, muted=false;
+try{ muted=localStorage.getItem('taller-ingles-mute')==='1'; }catch(e){}
+function ac(){
+  if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} }
+  if(AC&&AC.state==='suspended'){ try{ AC.resume(); }catch(e){} }
+  return AC;
+}
+function tone(f,d,type,vol,delay){
+  if(muted) return; var a=ac(); if(!a) return;
+  var t=a.currentTime+(delay||0), o=a.createOscillator(), g=a.createGain();
+  o.type=type||'sine'; o.frequency.setValueAtTime(f,t);
+  g.gain.setValueAtTime(0.0001,t); g.gain.exponentialRampToValueAtTime(vol||0.15,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g); g.connect(a.destination); o.start(t); o.stop(t+d+0.03);
+}
+var SFX={
+  click:function(){tone(520,.06,'square',.05)},
+  ok:function(c){var b=523.25*Math.pow(1.0595,Math.min(c||0,10)); tone(b,.12,'triangle',.18); tone(b*1.5,.2,'triangle',.14,.09)},
+  bad:function(){tone(180,.25,'sawtooth',.13); tone(130,.3,'sawtooth',.13,.12)},
+  tick:function(){tone(900,.05,'square',.05)},
+  streak:function(){[784,988,1175,1568].forEach(function(f,i){tone(f,.12,'square',.08,i*.07)})},
+  win:function(){[523,659,784,1047].forEach(function(f,i){tone(f,.22,'triangle',.18,i*.12)}); tone(1319,.6,'triangle',.18,.5)},
+  lose:function(){[392,330,262,196].forEach(function(f,i){tone(f,.3,'sawtooth',.11,i*.2)})},
+  level:function(){[659,784,988,1319,1568].forEach(function(f,i){tone(f,.15,'square',.09,i*.08)})}
+};
+function toggleMute(){
+  muted=!muted; try{ localStorage.setItem('taller-ingles-mute',muted?'1':'0'); }catch(e){}
+  if(muted&&window.speechSynthesis){ try{speechSynthesis.cancel()}catch(e){} } else SFX.click();
+  $$('[data-mute]').forEach(function(b){ b.textContent=muted?'Sonido: apagado':'Sonido: encendido'; });
+}
+function say(t){
+  if(muted||!window.speechSynthesis){ if(muted) toast('El sonido está apagado.'); return; }
+  try{ speechSynthesis.cancel(); var u=new SpeechSynthesisUtterance(t); u.lang='en-US'; u.rate=.9; speechSynthesis.speak(u); }catch(e){}
+}
+function fullText(it,order){
+  if(it.kind==='mc'){ var c=(order||[]).filter(function(o){return o.c})[0]; return c?c.t:''; }
+  var a=answerOf(it);
+  if(it.kind==='fill') return it.text.split('___').map(function(p,i){return p+(i<a.length?a[i]:'')}).join('');
+  return a[0];
+}
+
+/* ============ Modo juego ============ */
+var GP={xp:0,best:0,played:0};
+try{ var _g=JSON.parse(localStorage.getItem('taller-ingles-game-v1')||'null'); if(_g) GP=_g; }catch(e){}
+function saveGP(){ try{ localStorage.setItem('taller-ingles-game-v1',JSON.stringify(GP)); }catch(e){} }
+var XP_LV=400, RANKS=['Novato','Aprendiz','Estudiante','Crack','Maestro','Leyenda'];
+function lvl(xp){ return Math.floor(xp/XP_LV)+1; }
+function rank(l){ return RANKS[Math.min(l-1,RANKS.length-1)]; }
+var G=null, gTimer=null, GOPT={mod:'all',timed:true};
+
+function gameCard(){
+  var l=lvl(GP.xp), into=GP.xp%XP_LV;
+  return '<section class="gcard"><div class="gtop"><div><span class="eyebrow">Modo juego</span><h2>Nivel '+l+' · '+rank(l)+'</h2></div>'+
+  '<button class="btn small mute" data-mute>'+(muted?'Sonido: apagado':'Sonido: encendido')+'</button></div>'+
+  '<div><div class="xpbar"><i style="width:'+(into/XP_LV*100)+'%"></i></div><div class="meta" style="color:var(--bg);opacity:.75"><span>'+into+' / '+XP_LV+' XP</span><span>Récord '+GP.best+' pts</span></div></div>'+
+  '<p style="opacity:.85;font-size:.95rem">15 preguntas, 3 vidas. Acierta rápido para ganar más puntos y encadena rachas para multiplicar.</p>'+
+  '<div class="gform"><select id="gmod" aria-label="Tema">'+'<option value="all">Todos los temas</option>'+MODS.map(function(m){return '<option value="'+m.id+'"'+(GOPT.mod===m.id?' selected':'')+'>'+esc(m.t)+'</option>'}).join('')+'</select>'+
+  '<label><input type="checkbox" id="gtime"'+(GOPT.timed?' checked':'')+'> Con tiempo</label>'+
+  '<button class="btn play" data-play>¡Jugar!</button></div></section>';
+}
+function bindGame(){
+  var b=$('[data-play]'); if(b) b.onclick=function(){ GOPT.mod=$('#gmod').value; GOPT.timed=$('#gtime').checked; startGame(); };
+  var m=$('[data-mute]'); if(m) m.onclick=toggleMute;
+}
+
+function startGame(){
+  var items;
+  if(GOPT.mod==='all'){
+    var pool=ALL.filter(function(i){return i.mod.id!=='verbs'}), vs=ALL.filter(function(i){return i.mod.id==='verbs'});
+    items=shuffle(shuffle(pool).slice(0,12).concat(shuffle(vs).slice(0,3)));
+  } else items=shuffle(ALL.filter(function(i){return i.mod.id===GOPT.mod})).slice(0,15);
+  G={items:items,i:0,lives:3,score:0,combo:0,maxCombo:0,right:0,timed:GOPT.timed,answered:false,hint:false,wrong:[],order:null,limit:20,left:20,over:false};
+  SFX.click(); go('game');
+}
+function stopTimer(){ if(gTimer){ clearInterval(gTimer); gTimer=null; } }
+function heartsStr(n){ var s=''; for(var i=0;i<3;i++) s+=i<n?'♥':'♡'; return s; }
+
+function renderGame(){
+  stopTimer();
+  app.innerHTML=
+  '<div class="bar"><button class="btn small" data-quit>← Salir</button><div class="title">Modo juego</div><button class="btn small ghost" data-mute>'+(muted?'Sonido: apagado':'Sonido: encendido')+'</button></div>'+
+  '<div class="hud"><span class="hearts" id="gh" aria-label="Vidas"></span><span>Puntos <b id="gs">0</b></span><span class="combo" id="gc"></span><span class="muted" id="gp"></span></div>'+
+  '<div class="tbar" id="gtb"'+(G.timed?'':' hidden')+'><i id="gti"></i></div>'+
+  '<div class="gq" id="gq"></div><div id="gfb"></div>';
+  $('[data-quit]').onclick=function(){ stopTimer(); go('home'); };
+  $('[data-mute]').onclick=toggleMute;
+  showGQ();
+}
+function hud(){
+  $('#gh').textContent=heartsStr(G.lives); $('#gs').textContent=G.score;
+  $('#gc').textContent=G.combo>=2?'Racha x'+Math.min(G.combo,5):'';
+  $('#gp').textContent=(Math.min(G.i+1,G.items.length))+' / '+G.items.length;
+}
+function limitFor(it){ return it.kind==='mc'?15:(it.specs.length>1?35:25); }
+
+function showGQ(){
+  var it=G.items[G.i]; G.answered=false; G.hint=false; hud();
+  G.order=it.kind==='mc'?shuffle(it.opts.map(function(t,i){return {t:t,c:i===0}})):null;
+  var h='<article class="q popin" data-s="idle" id="gcard"><div class="qn">'+(G.i+1)+'</div><div class="qb"><span class="tag">'+esc(it.modT)+'</span><p class="qt" lang="en" style="font-weight:600;font-size:.95rem;line-height:1.4;color:var(--muted)">'+esc(it.ins)+'</p>';
+  if(it.kind==='fill'){
+    var parts=it.text.split('___'), b='';
+    parts.forEach(function(p,i){ b+=esc(p); if(i<parts.length-1) b+='<input class="blank" type="text" data-i="'+i+'" style="width:'+blankW(it,i)+'ch" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Espacio '+(i+1)+'">'; });
+    h+='<p class="qt" lang="en">'+b+'</p>';
+  } else if(it.kind==='write'){
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
+  } else {
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.q)+'</span></p><div class="opts">'+G.order.map(function(o,i){return '<button class="opt" data-gopt="'+i+'"><b>'+'ABCD'.charAt(i)+'</b><span lang="en">'+esc(o.t)+'</span></button>'}).join('')+'</div>';
+  }
+  if(it.kind!=='mc') h+='<div class="qact"><button class="btn small primary" data-gact="check">Responder</button><button class="btn small ghost" data-gact="hint">Pista (−25 pts)</button></div><div class="hintbox" hidden></div>';
+  h+='</div></article>';
+  $('#gq').innerHTML=h; $('#gfb').innerHTML='';
+  var inp=$('#gq input'); if(inp) inp.focus();
+  startTimer(it);
+}
+function startTimer(it){
+  stopTimer(); if(!G.timed) return;
+  G.limit=limitFor(it); G.left=G.limit; var last=Math.ceil(G.left);
+  var bar=$('#gti'); bar.style.width='100%'; bar.classList.remove('low');
+  gTimer=setInterval(function(){
+    G.left=Math.max(0,G.left-0.1);
+    bar.style.width=(G.left/G.limit*100)+'%';
+    if(G.left<=5) bar.classList.add('low');
+    var c=Math.ceil(G.left); if(c<last){ last=c; if(c<=5&&c>0) SFX.tick(); }
+    if(G.left<=0){ stopTimer(); gAnswer(false,'time'); }
+  },100);
+}
+
+document.addEventListener('click',function(e){
+  if(!G||S.view!=='game') return;
+  var t=e.target.closest('button'); if(!t) return;
+  var it=G.items[G.i];
+  if(t.hasAttribute('data-gopt')&&!G.answered){ G.sel=+t.getAttribute('data-gopt'); gAnswer(!!G.order[G.sel].c); return; }
+  var a=t.getAttribute('data-gact');
+  if(a==='check'&&!G.answered) gCheck();
+  if(a==='hint'&&!G.answered&&!G.hint){
+    G.hint=true; var first=expand(it.specs[0])[0], hb=$('#gq .hintbox');
+    hb.className='hint'; hb.textContent='Empieza con «'+first.split(' ')[0].charAt(0)+'…», '+it.specs.length+' espacio(s).'; hb.hidden=false; SFX.click();
+  }
+  if(a==='next') gNext();
+  if(a==='say') say(fullText(it,G.order));
+});
+document.addEventListener('keydown',function(e){
+  if(!G||S.view!=='game'||e.key!=='Enter') return;
+  if(G.answered){ e.preventDefault(); gNext(); return; }
+  if(e.target.matches&&e.target.matches('input')){
+    e.preventDefault(); var inputs=$$('#gq input'), i=inputs.indexOf(e.target);
+    if(i<inputs.length-1) inputs[i+1].focus(); else gCheck();
+  }
+});
+function gCheck(){
+  var it=G.items[G.i], vals=$$('#gq input').map(function(i){return i.value});
+  if(!vals.some(function(v){return v.trim()})){ toast('Escribe tu respuesta primero.'); return; }
+  G.vals=vals; var g=gradeFill(it,vals); G.g=g;
+  $$('#gq input').forEach(function(inp,i){ inp.classList.add(g[i].ok?'ok':'bad'); });
+  gAnswer(g.every(function(x){return x.ok}));
+}
+function gAnswer(ok,why){
+  if(G.answered) return; G.answered=true; stopTimer();
+  var it=G.items[G.i], card=$('#gcard'), pts=0, msg='';
+  card.setAttribute('data-s',ok?'ok':'bad');
+  $$('#gq input').forEach(function(i){ i.disabled=true; });
+  if(it.kind==='mc'){ $$('#gq .opt').forEach(function(o,i){ o.disabled=true; if(G.order[i].c) o.classList.add('right'); else if(i===G.sel&&!ok) o.classList.add('wrong'); }); }
+  if(ok){
+    G.combo++; G.right++; if(G.combo>G.maxCombo) G.maxCombo=G.combo;
+    var frac=G.timed?G.left/G.limit:0.5;
+    pts=100+Math.round(frac*50)+(Math.min(G.combo,5)-1)*20-(G.hint?25:0);
+    pts=Math.max(20,pts); G.score+=pts; SFX.ok(G.combo);
+    if(G.combo===3||G.combo===5||G.combo===8) setTimeout(SFX.streak,260);
+    var p=document.createElement('span'); p.className='pts'; p.textContent='+'+pts; $('#gq').appendChild(p);
+  } else {
+    G.lives--; G.combo=0; G.wrong.push(it); SFX.bad(); card.classList.add('shake');
+    if(G.lives<=0) G.over=true;
+  }
+  prog[it.id]=ok?1:0; saveProg(); hud();
+  var last=G.over||G.i>=G.items.length-1;
+  var near=(!ok&&G.g)?(G.g.map(function(x){return x.near}).filter(Boolean)[0]||''):'';
+  var ans=it.kind==='mc'?'<span class="ans">'+esc(fullText(it,G.order))+'</span>':(it.kind==='fill'?it.text.split('___').map(function(p,i){var a=answerOf(it);return esc(p)+(i<a.length?'<span class="ans">'+esc(a[i])+'</span>':'')}).join(''):'<span class="ans">'+esc(answerOf(it)[0])+'.</span>');
+  $('#gfb').innerHTML='<div class="gfb"><div class="fhead '+(ok?'ok':'bad')+'">'+(ok?'✓ Correcto · +'+pts+' pts'+(G.combo>=2?' · Racha x'+Math.min(G.combo,5):''):(why==='time'?'✗ Se acabó el tiempo':'✗ Todavía no')+' · −1 vida')+'</div>'+
+    (near?'<p>'+near+'</p>':'')+(ok&&it.kind!=='mc'?'':'<p lang="en">Respuesta: '+ans+'</p>')+
+    '<p>'+esc(it.note||'')+'</p>'+
+    (ok?'':'<details class="why" open><summary>Regla del tema</summary><div class="wb rb">'+it.rule+'</div></details>')+
+    '<div class="row"><button class="btn primary" data-gact="next" id="gnext">'+(last?'Ver resultado':'Siguiente')+'</button><button class="btn small" data-gact="say">Escuchar</button></div></div>';
+  var nb=$('#gnext'); if(nb) nb.focus();
+  if(ok) setTimeout(function(){ if(G&&G.answered&&S.view==='game') say(fullText(it,G.order)); },350);
+}
+function gNext(){
+  if(!G.answered) return;
+  if(G.over||G.i>=G.items.length-1){ return gEnd(); }
+  G.i++; showGQ();
+}
+function confetti(){
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cols=['#F2B544','#4CC38A','#5B9BF0','#E5534B','#A88BE0'];
+  for(var i=0;i<46;i++){ var c=document.createElement('i'); c.className='conf'; c.style.left=Math.random()*100+'vw'; c.style.background=cols[i%cols.length]; c.style.animation='fall '+(1.6+Math.random()*1.6)+'s '+(Math.random()*.6)+'s ease-in forwards'; document.body.appendChild(c); setTimeout((function(el){return function(){el.remove()}})(c),4200); }
+}
+function gEnd(){
+  stopTimer(); var n=G.items.length, answered=G.over?G.i+1:n, pct=Math.round(G.right/n*100);
+  var stars=(!G.over&&pct>=90)?3:(!G.over&&pct>=70)?2:(pct>=40)?1:0;
+  var before=lvl(GP.xp), gain=Math.round(G.score/4)+G.right*5; GP.xp+=gain; GP.played++;
+  var rec=G.score>GP.best; if(rec) GP.best=G.score; saveGP();
+  var after=lvl(GP.xp), up=after>before;
+  var st=''; for(var i=0;i<3;i++) st+='<span'+(i<stars?'':' class="off"')+'>★</span>';
+  var wrong=G.wrong.slice(), mod=GOPT.mod;
+  app.innerHTML='<div class="bar"><button class="btn small" data-home>← Inicio</button><div class="title">Resultado</div></div>'+
+  '<div class="sum"><span class="st'+(stars>=2?'':' bad')+'">'+(G.over?'Sin vidas':stars>=2?'¡Ganaste!':'Sigue practicando')+'</span><div class="stars" aria-label="'+stars+' de 3 estrellas">'+st+'</div>'+
+  '<div class="big">'+G.score+' pts</div><p>'+G.right+' de '+n+' correctas'+(G.over?' (te quedaste sin vidas en la pregunta '+answered+')':'')+' · mejor racha x'+Math.min(G.maxCombo,5)+(G.maxCombo>5?' ('+G.maxCombo+' seguidas)':'')+'</p>'+
+  (rec?'<p class="fhead ok">¡Nuevo récord!</p>':'<p class="muted">Récord: '+GP.best+' pts</p>')+
+  '<div><div class="xpbar" style="background:var(--soft)"><i style="width:'+((GP.xp%XP_LV)/XP_LV*100)+'%;background:var(--accent)"></i></div><div class="meta"><span>+'+gain+' XP</span><span>Nivel '+after+' · '+rank(after)+'</span></div></div>'+
+  (up?'<p class="fhead ok popin">¡Subiste al nivel '+after+': '+rank(after)+'!</p>':'')+
+  (wrong.length?'<p class="eyebrow">Para repasar</p><ul class="rev" lang="en">'+wrong.map(function(it){var t=it.kind==='mc'?it.q:it.text; return '<li>'+esc(t.length>90?t.slice(0,87)+'…':t)+'</li>'}).join('')+'</ul>':'')+
+  '<div class="row"><button class="btn play" data-again>Jugar otra vez</button>'+(wrong.length?'<button class="btn" data-retry>Practicar mis errores</button>':'')+'<button class="btn ghost" data-home2>Inicio</button></div></div>';
+  $('[data-home]').onclick=$('[data-home2]').onclick=function(){ go('home'); };
+  $('[data-again]').onclick=function(){ GOPT.mod=mod; startGame(); };
+  var r=$('[data-retry]'); if(r) r.onclick=function(){ startSession('Repaso de errores',wrong,'practice'); };
+  if(stars>=2){ SFX.win(); confetti(); } else SFX.lose();
+  if(up) setTimeout(SFX.level,1300);
+  G=null;
+}
+</script>
+
+<script>
+/* ============ Interfaz ============ */
+var app=document.getElementById('app');
+var S={view:'home',mod:null,sess:null};
+var prog={};
+try{ prog=JSON.parse(localStorage.getItem('taller-ingles-v1')||'{}')||{}; }catch(e){ prog={}; }
+function saveProg(){ try{ localStorage.setItem('taller-ingles-v1',JSON.stringify(prog)); }catch(e){} }
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); }
+function $(s,r){ return (r||document).querySelector(s); }
+function $$(s,r){ return Array.prototype.slice.call((r||document).querySelectorAll(s)); }
+function toast(msg){ var t=document.createElement('div'); t.className='toast'; t.setAttribute('role','status'); t.textContent=msg; document.body.appendChild(t); setTimeout(function(){t.remove()},2600); }
+function go(view,extra){ S.view=view; if(extra) for(var k in extra) S[k]=extra[k]; render(); window.scrollTo(0,0); }
+
+function stats(){ var d=0,o=0; ALL.forEach(function(i){ if(prog[i.id]!==undefined){d++; if(prog[i.id]===1)o++;} }); return {done:d,ok:o,total:ALL.length}; }
+function modStats(m){ var o=0,d=0; m.items.forEach(function(i){ if(prog[i.id]!==undefined){d++; if(prog[i.id]===1)o++;} }); return {ok:o,done:d,total:m.items.length}; }
+
+function render(){
+  if(S.view==='home') return renderHome();
+  if(S.view==='mod') return renderMod();
+  if(S.view==='guide') return renderGuide();
+  if(S.view==='session') return renderSession();
+  if(S.view==='game') return renderGame();
+}
+
+function renderHome(){
+  var st=stats(), pct=st.done?Math.round(st.ok/st.done*100):0;
+  var wrong=ALL.filter(function(i){return prog[i.id]===0});
+  app.innerHTML=
+  '<header class="hero"><span class="eyebrow">Inglés · Parcial</span><h1>Taller de inglés</h1>'+
+  '<p>Los mismos ejercicios de tus hojas: comparativos, superlativos, pasado simple y continuo, y present perfect. Contesta, comprueba y abre «Explícame» en lo que no entiendas.</p></header>'+
+  gameCard()+
+  '<div class="stats"><div class="stat"><b>'+st.done+'/'+st.total+'</b><span>preguntas resueltas</span></div>'+
+  '<div class="stat"><b>'+(st.done?pct+'%':'—')+'</b><span>de aciertos</span></div>'+
+  '<div class="stat"><b>'+wrong.length+'</b><span>por repasar</span></div></div>'+
+  '<div class="cta"><button class="btn primary" data-go="exam">Examen mixto · 30 preguntas</button>'+
+  '<button class="btn" data-go="review"'+(wrong.length?'':' disabled')+'>Repasar mis errores</button>'+
+  '<button class="btn ghost" data-go="guide">Guía rápida y verbos</button></div>'+
+  '<div class="grid">'+MODS.map(function(m){var ms=modStats(m); return '<button class="card" data-mod="'+m.id+'"><h3>'+esc(m.t)+'</h3><p>'+esc(m.d)+'</p><div class="meter"><i style="width:'+(ms.total?ms.ok/ms.total*100:0)+'%"></i></div><div class="meta"><span>'+ms.ok+' correctas</span><span>'+ms.total+' preguntas</span></div></button>'}).join('')+'</div>'+
+  '<p class="muted" style="margin-top:28px;font-size:.85rem">Tu avance se guarda en este navegador. Si no entiendes algo, usa el botón «Preguntarle a Claude» dentro de cada explicación y pega el texto en el chat.</p>';
+  $$('[data-mod]').forEach(function(b){ b.onclick=function(){ SFX.click(); go('mod',{mod:b.getAttribute('data-mod')}); }; });
+  bindGame();
+  $$('[data-go]').forEach(function(b){ b.onclick=function(){
+    var g=b.getAttribute('data-go');
+    if(g==='guide') go('guide');
+    if(g==='exam') startSession('Examen mixto',buildExam(),'exam');
+    if(g==='review') startSession('Repaso de errores',wrong,'practice');
+  }; });
+}
+
+function buildExam(){
+  var pool=ALL.filter(function(i){return i.mod.id!=='verbs'});
+  var vs=ALL.filter(function(i){return i.mod.id==='verbs'});
+  return shuffle(shuffle(pool).slice(0,26).concat(shuffle(vs).slice(0,4)));
+}
+
+function renderMod(){
+  var m=MODS.filter(function(x){return x.id===S.mod})[0];
+  var chunks=[]; for(var i=0;i<m.items.length;i+=10) chunks.push(m.items.slice(i,i+10));
+  app.innerHTML=
+  '<div class="bar"><button class="btn small" data-back>← Inicio</button><div class="title">'+esc(m.t)+'</div></div>'+
+  '<div class="mhead"><span class="stamp">Classwork</span><h2>'+esc(m.t)+'</h2><p class="muted">'+esc(m.d)+'</p>'+
+  '<details class="rule" open><summary>Resumen de la regla</summary><div class="rb">'+m.rule+'</div></details>'+
+  '<div class="row"><button class="btn primary" data-all>Todas en orden aleatorio</button></div></div>'+
+  '<h3>Rondas de 10</h3><div class="rounds">'+chunks.map(function(c,ci){
+    var dots=c.map(function(i){var p=prog[i.id]; return '<i class="'+(p===1?'ok':p===0?'bad':'')+'"></i>'}).join('');
+    return '<button class="round" data-r="'+ci+'"><b>Ronda '+(ci+1)+'</b><span class="muted" style="font-size:.85rem">preguntas '+(ci*10+1)+'–'+(ci*10+c.length)+'</span><span class="dots">'+dots+'</span></button>';
+  }).join('')+'</div>';
+  $('[data-back]').onclick=function(){go('home')};
+  $('[data-all]').onclick=function(){ startSession(m.t+' · aleatorio',shuffle(m.items),'practice','mod'); };
+  $$('[data-r]').forEach(function(b){ b.onclick=function(){ var ci=+b.getAttribute('data-r'); startSession(m.t+' · ronda '+(ci+1),chunks[ci],'practice','mod'); }; });
+}
+
+function renderGuide(){
+  app.innerHTML=
+  '<div class="bar"><button class="btn small" data-back>← Inicio</button><div class="title">Guía rápida</div></div>'+
+  '<div class="mhead"><h2>Guía rápida</h2><p class="muted">Todo lo que necesitas para los ejercicios, en una sola página.</p></div>'+
+  MODS.filter(function(m){return m.id!=='pp2'&&m.id!=='pp3'&&m.id!=='pp4'&&m.id!=='pp5'&&m.id!=='verbs'}).map(function(m){
+    var t=m.id==='pp1'?'Present perfect':m.t;
+    return '<details class="rule" style="margin-top:12px"><summary>'+esc(t)+'</summary><div class="rb">'+m.rule+'</div></details>';
+  }).join('')+
+  '<h3 style="margin-top:28px">Verbos irregulares</h3><p class="muted">La tercera columna (participio) es la que va después de have / has.</p>'+
+  '<div class="tbl"><table><thead><tr><th>Base</th><th>Pasado simple</th><th>Participio</th><th>Significado</th></tr></thead><tbody>'+
+  VERBS.map(function(v){return '<tr><td>'+v.b+'</td><td>'+v.p+'</td><td class="pp">'+v.pp+'</td><td>'+esc(v.es)+'</td></tr>'}).join('')+'</tbody></table></div>';
+  $('[data-back]').onclick=function(){go('home')};
+}
+
+/* ---------- Sesión ---------- */
+function startSession(title,items,mode,back){
+  if(!items.length){ toast('No hay preguntas para esta sesión.'); return; }
+  var st={};
+  items.forEach(function(it){ st[it.id]={res:null,val:null,order:it.kind==='mc'?shuffle(it.opts.map(function(t,i){return {t:t,c:i===0}})):null}; });
+  S.sess={title:title,items:items,mode:mode,back:back||'home',st:st,finished:false};
+  go('session');
+}
+
+function blankW(item,i){ var a=expand(item.specs[i]).map(function(x){return x.length}); return Math.max(8,Math.max.apply(null,a)+3); }
+
+function qHTML(it,idx,prev){
+  var ss=S.sess, s=ss.st[it.id], h='';
+  if(!prev||prev.ins!==it.ins) h+='<div class="ins">'+esc(it.ins)+'</div>';
+  h+='<article class="q" id="q-'+it.id+'" data-id="'+it.id+'" data-s="idle"><div class="qn">'+(idx+1)+'</div><div class="qb">';
+  if(ss.mode==='exam') h+='<span class="tag">'+esc(it.modT)+'</span>';
+  if(it.kind==='fill'){
+    var parts=it.text.split('___'), b='';
+    parts.forEach(function(p,i){ b+=esc(p); if(i<parts.length-1) b+='<input class="blank" type="text" data-i="'+i+'" style="width:'+blankW(it,i)+'ch" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Espacio '+(i+1)+'">'; });
+    h+='<p class="qt" lang="en">'+b+'</p>';
+  } else if(it.kind==='write'){
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
+  } else {
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.q)+'</span></p><div class="opts" role="group">'+s.order.map(function(o,i){return '<button class="opt" data-opt="'+i+'"><b>'+'ABCD'.charAt(i)+'</b><span lang="en">'+esc(o.t)+'</span></button>'}).join('')+'</div>';
+  }
+  if(it.kind!=='mc'){
+    h+='<div class="qact">'+(ss.mode==='exam'?'':'<button class="btn small primary" data-act="check">Comprobar</button>')+'<button class="btn small ghost" data-act="hint">Pista</button></div><div class="hintbox" hidden></div>';
+  }
+  h+='<div class="fb" hidden></div></div></article>';
+  return h;
+}
+
+function renderSession(){
+  var ss=S.sess;
+  app.innerHTML=
+  '<div class="bar"><button class="btn small" data-back>← Salir</button><div class="title">'+esc(ss.title)+'</div><div class="count" id="cnt"></div></div>'+
+  '<div id="qs">'+ss.items.map(function(it,i){return qHTML(it,i,ss.items[i-1])}).join('')+'</div>'+
+  '<div class="foot" id="foot">'+(ss.mode==='exam'?'<button class="btn primary" data-act="submit">Entregar examen</button>':'<button class="btn primary" data-act="checkall">Comprobar todo</button>')+'</div><div id="sum"></div>';
+  $('[data-back]').onclick=function(){ go(ss.back==='mod'?'mod':'home'); };
+  var qs=$('#qs');
+  qs.addEventListener('click',onClick);
+  qs.addEventListener('keydown',function(e){
+    if(e.key!=='Enter'||!e.target.matches('input')) return;
+    e.preventDefault();
+    var card=e.target.closest('.q'), inputs=$$('input',card), i=inputs.indexOf(e.target);
+    if(ss.mode==='exam'){ var all=$$('#qs input'), k=all.indexOf(e.target); if(all[k+1]) all[k+1].focus(); return; }
+    if(i<inputs.length-1) inputs[i+1].focus(); else checkQ(card.getAttribute('data-id'));
+  });
+  qs.addEventListener('input',function(e){
+    if(!e.target.matches('input')) return;
+    var card=e.target.closest('.q'); if(!card) return;
+    var st=ss.st[card.getAttribute('data-id')];
+    if(st.res===null||ss.mode==='exam') st.val=readVals(card);
+    updateCount();
+  });
+  $('#foot').addEventListener('click',function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-act');
+    if(a==='checkall') ss.items.forEach(function(it){ if(ss.st[it.id].res===null) checkQ(it.id); });
+    if(a==='submit') submitExam();
+  });
+  updateCount();
+}
+
+function onClick(e){
+  var ss=S.sess, t=e.target.closest('button'); if(!t) return;
+  var card=t.closest('.q'); if(!card) return;
+  var id=card.getAttribute('data-id'), it=ss.items.filter(function(x){return x.id===id})[0], s=ss.st[id];
+  var act=t.getAttribute('data-act');
+  if(t.hasAttribute('data-opt')){
+    if(ss.mode==='practice'&&s.res!==null) return;
+    if(ss.finished) return;
+    s.val=+t.getAttribute('data-opt');
+    $$('.opt',card).forEach(function(o){o.classList.remove('sel')}); t.classList.add('sel');
+    if(ss.mode==='practice') checkQ(id);
+    return;
+  }
+  if(act==='check') checkQ(id);
+  if(act==='hint'){
+    var hb=$('.hintbox',card), first=expand(it.specs[0])[0];
+    var tip=it.kind==='fill'&&it.mod.id==='verbs'?'Empieza con «'+first.charAt(0)+'» y tiene '+first.length+' letras.':'La primera respuesta empieza con «'+first.split(' ')[0].charAt(0)+'…» y tiene '+it.specs.length+' espacio(s).';
+    hb.className='hint'; hb.textContent=tip; hb.hidden=false;
+  }
+  if(act==='copy') copyAsk(id);
+  if(act==='say') say(fullText(it,s.order));
+}
+
+function readVals(card){ return $$('input',card).map(function(i){return i.value}); }
+
+function checkQ(id){
+  var ss=S.sess, it=ss.items.filter(function(x){return x.id===id})[0], s=ss.st[id], card=$('#q-'+id);
+  if(it.kind==='mc'){
+    if(s.val===null||s.val===undefined){ if(ss.mode==='practice') toast('Elige una opción.'); return; }
+    s.res=!!s.order[s.val].c;
+  } else {
+    var vals=readVals(card);
+    if(!vals.some(function(v){return v.trim()})){ toast('Escribe tu respuesta primero.'); return; }
+    s.val=vals; var g=gradeFill(it,vals); s.g=g; s.res=g.every(function(x){return x.ok});
+    $$('input',card).forEach(function(inp,i){ inp.classList.remove('ok','bad'); inp.classList.add(g[i].ok?'ok':'bad'); });
+  }
+  showFb(it,s,card);
+  if(s.res) SFX.ok(0); else SFX.bad();
+  prog[id]=s.res?1:0; saveProg();
+  updateCount(); maybeSummary();
+}
+
+function showFb(it,s,card){
+  var ok=s.res, fb=$('.fb',card), h='';
+  card.setAttribute('data-s',ok?'ok':'bad');
+  var ans;
+  if(it.kind==='mc'){
+    var order=S.sess.st[it.id].order;
+    $$('.opt',card).forEach(function(o,i){ o.classList.remove('sel'); if(order[i].c) o.classList.add('right'); else if(i===s.val) o.classList.add('wrong'); });
+    ans=order.filter(function(o){return o.c})[0].t;
+  } else {
+    var a=answerOf(it);
+    ans = it.kind==='fill' ? it.text.split('___').map(function(p,i){return esc(p)+(i<a.length?'<span class="ans">'+esc(a[i])+'</span>':'')}).join('') : '<span class="ans">'+esc(a[0])+'.</span>';
+  }
+  h+='<div class="fhead '+(ok?'ok':'bad')+'">'+(ok?'✓ Correcto':'✗ Todavía no')+'</div>';
+  if(!ok){
+    if(it.kind!=='mc'){ var near=(s.g||[]).map(function(g){return g.near}).filter(Boolean)[0]; if(near) h+='<p>'+near+'</p>'; }
+    h+='<p lang="en">Respuesta: '+(it.kind==='mc'?'<span class="ans">'+esc(ans)+'</span>':ans)+'</p>';
+  }
+  h+='<details class="why"'+(ok?'':' open')+'><summary>Explícame</summary><div class="wb">'+(it.note?'<p>'+esc(it.note)+'</p>':'')+'<details><summary>Regla del tema</summary><div class="rb">'+it.rule+'</div></details>'+
+     '<div class="row"><button class="btn small" data-act="say">Escuchar</button><button class="btn small" data-act="copy">Preguntarle a Claude</button></div></div></details>';
+  fb.innerHTML=h; fb.hidden=false;
+  var hb=$('.hintbox',card); if(hb) hb.hidden=true;
+}
+
+function copyAsk(id){
+  var it=S.sess.items.filter(function(x){return x.id===id})[0], s=S.sess.st[id], txt;
+  var sentence=it.kind==='mc'?it.q:it.text;
+  var mine=it.kind==='mc'?(s.val!==null&&s.order?s.order[s.val].t:'(sin respuesta)'):(s.val||[]).join(' / ');
+  var good=it.kind==='mc'?s.order.filter(function(o){return o.c})[0].t:answerOf(it).join(' / ');
+  txt='Claude, no entiendo este ejercicio de inglés ('+it.modT+', pregunta '+it.n+'): «'+sentence+'». Mi respuesta fue «'+mine+'» y la correcta es «'+good+'». Explícame por qué paso a paso y dame dos ejemplos parecidos para practicar.';
+  function fallback(){ var ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta); ta.select(); var okc=false; try{okc=document.execCommand('copy')}catch(e){} ta.remove(); toast(okc?'Copiado. Pégalo en el chat con Claude.':'No se pudo copiar. Selecciona y copia el texto a mano.'); }
+  if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(txt).then(function(){toast('Copiado. Pégalo en el chat con Claude.')},fallback); } else fallback();
+}
+
+function updateCount(){
+  var ss=S.sess, d=0,o=0; ss.items.forEach(function(it){var r=ss.st[it.id].res; if(r!==null){d++; if(r)o++;}});
+  var c=$('#cnt'); if(c) c.textContent=(ss.mode==='exam'&&!ss.finished)?(ss.items.filter(function(it){var v=ss.st[it.id].val; if(v===null||v===undefined) return false; return Array.isArray(v)?v.some(function(x){return x.trim()}):true}).length+'/'+ss.items.length+' contestadas'):(o+' ✓ · '+d+'/'+ss.items.length);
+}
+
+function submitExam(){
+  var ss=S.sess;
+  ss.items.forEach(function(it){
+    var s=ss.st[it.id], card=$('#q-'+it.id);
+    if(it.kind==='mc'){
+      s.res=(s.val!==null&&s.val!==undefined)?!!s.order[s.val].c:false;
+    } else {
+      var vals=readVals(card); s.val=vals; var g=gradeFill(it,vals); s.g=g; s.res=g.every(function(x){return x.ok});
+      $$('input',card).forEach(function(inp,i){ inp.classList.add(g[i].ok?'ok':'bad'); });
+    }
+    showFb(it,s,card);
+    prog[it.id]=s.res?1:0;
+  });
+  saveProg(); ss.finished=true; updateCount(); maybeSummary(true);
+  if(ss.items.filter(function(it){return ss.st[it.id].res}).length/ss.items.length>=.7) SFX.win(); else SFX.lose();
+}
+
+function maybeSummary(force){
+  var ss=S.sess; var all=ss.items.every(function(it){return ss.st[it.id].res!==null});
+  if(!all&&!force) return;
+  var o=ss.items.filter(function(it){return ss.st[it.id].res}).length, n=ss.items.length, pct=Math.round(o/n*100);
+  var wrong=ss.items.filter(function(it){return !ss.st[it.id].res});
+  var pass=pct>=70;
+  var msg=pct>=90?'Excelente. Esta parte la dominas.':pass?'Bien. Repasa los errores y quedas listo.':'Todavía hay huecos. Abre «Explícame» en cada error y repite la ronda.';
+  $('#sum').innerHTML='<div class="sum"><span class="st'+(pass?'':' bad')+'">'+(pass?'Aprobado':'Repasa')+'</span><div class="big">'+o+' / '+n+' · '+pct+'%</div><p>'+msg+'</p>'+
+    (wrong.length?'<p class="eyebrow">Para repasar</p><ul class="rev" lang="en">'+wrong.map(function(it){var t=it.kind==='mc'?it.q:it.text; return '<li>'+esc(t.length>90?t.slice(0,87)+'…':t)+'</li>'}).join('')+'</ul>':'')+
+    '<div class="row">'+(wrong.length?'<button class="btn primary" data-s="retry">Repetir solo los errores</button>':'')+'<button class="btn" data-s="again">Otra ronda</button><button class="btn ghost" data-s="home">Inicio</button></div></div>';
+  $('#sum').onclick=function(e){
+    var a=e.target.getAttribute&&e.target.getAttribute('data-s');
+    if(a==='retry') startSession('Repaso de errores',wrong,'practice',ss.back);
+    if(a==='again') { if(ss.mode==='exam') startSession('Examen mixto',buildExam(),'exam'); else go(ss.back==='mod'?'mod':'home'); }
+    if(a==='home') go('home');
+  };
+  var sum=$('#sum'); if(sum&&sum.scrollIntoView) sum.scrollIntoView({block:'nearest'});
+}
+
+render();
+</script>
