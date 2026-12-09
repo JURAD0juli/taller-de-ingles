@@ -97,6 +97,8 @@ details.rule ul{margin:0;padding-left:20px;display:grid;gap:4px}
 .qn{font-family:var(--display);font-weight:800;font-size:1.15rem;color:var(--muted);min-width:1.6ch;font-variant-numeric:tabular-nums}
 .qb{min-width:0;display:grid;gap:10px}
 .tag{font-size:.74rem;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+.base{font-size:.92rem;color:var(--muted);white-space:nowrap}
+.base b{color:var(--accent)}
 .qt{font-size:1.1rem;line-height:2.2}
 .qt .lead{display:block;line-height:1.4}
 .blank,.line{font-family:var(--hand);font-weight:700;font-size:1.5rem;color:var(--accent);background:transparent;border:0;border-bottom:2px solid var(--ink);border-radius:0;padding:0 6px;text-align:center;max-width:100%;vertical-align:baseline}
@@ -538,6 +540,22 @@ var MODS=RAW.map(function(m){
 });
 var ALL=[]; MODS.forEach(function(m){ m.items.forEach(function(i){ i.modT=m.t; i.rule=m.rule; ALL.push(i); }); });
 
+/* Palabra en forma base para las oraciones que no la traen entre paréntesis.
+   "from" es la posición del primer ejercicio del módulo al que aplica. */
+var BASES=[
+  {mod:"comp",from:0,label:"adjetivo",words:"cold|important|heavy|expensive|thin|crowded|high|good|bad|dangerous|difficult|quiet|convenient|healthy|cheap|good"},
+  {mod:"sup",from:0,label:"adjetivo",words:"cold|boring|delicious|smart|funny|large|long|lucky|bad|high|valuable|rich|easy|dirty|cheap|scary"},
+  {mod:"pp2",from:10,label:"verbo",words:"visit|see|eat|finish|give|buy|understand|win|write|speak"},
+  {mod:"pp3",from:0,label:"verbo",words:"visit|finish|drive|find|travel|give|buy|think|fall|know|lose|travel|finish|watch|write|break|give|eat|buy|see|study|forget|cry|take|sleep|run|visit|find|read"},
+  {mod:"pp4",from:0,label:"verbos",words:"eat, drink|go, do|see, call|take, arrive|write, send|read, learn|break, forget|build, sell|choose, make|run, feel|eat, drink|drive, spend|win, become|take, make|keep, tell|sing, teach|go, wake up|find, take|grow, cook|meet, make"},
+  {mod:"pp5",from:20,label:"verbos",words:"export|open, hire|sign, accept|write, send|deliver, provide|make, inform|check, compare|take, accept|build, invest|negotiate, reduce|choose|attend, meet|approve, release|write, call|review, check|solve, offer|increase, expand|send, confirm|take, ignore|prepare, submit"}
+];
+BASES.forEach(function(b){
+  var m=MODS.filter(function(x){return x.id===b.mod})[0];
+  b.words.split("|").forEach(function(w,i){ var it=m.items[b.from+i]; if(it){ it.base=w; it.baseLabel=b.label; } });
+});
+function baseHTML(it){ return it.base?' <span class="base">('+it.baseLabel+': <b>'+it.base+'</b>)</span>':''; }
+
 function gradeFill(item,vals){ return item.specs.map(function(sp,i){ return gradeOne(sp,vals[i]); }); }
 function answerOf(item){ return item.specs.map(function(sp){ return expand(sp)[0]; }); }
 </script>
@@ -645,9 +663,9 @@ function showGQ(){
   if(it.kind==='fill'){
     var parts=it.text.split('___'), b='';
     parts.forEach(function(p,i){ b+=esc(p); if(i<parts.length-1) b+='<input class="blank" type="text" data-i="'+i+'" style="width:'+blankW(it,i)+'ch" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Espacio '+(i+1)+'">'; });
-    h+='<p class="qt" lang="en">'+b+'</p>';
+    h+='<p class="qt" lang="en">'+b+baseHTML(it)+'</p>';
   } else if(it.kind==='write'){
-    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+baseHTML(it)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
   } else {
     h+='<p class="qt" lang="en"><span class="lead">'+esc(it.q)+'</span></p><div class="opts">'+G.order.map(function(o,i){return '<button class="opt" data-gopt="'+i+'"><b>'+'ABCD'.charAt(i)+'</b><span lang="en">'+esc(o.t)+'</span></button>'}).join('')+'</div>';
   }
@@ -868,9 +886,9 @@ function qHTML(it,idx,prev){
   if(it.kind==='fill'){
     var parts=it.text.split('___'), b='';
     parts.forEach(function(p,i){ b+=esc(p); if(i<parts.length-1) b+='<input class="blank" type="text" data-i="'+i+'" style="width:'+blankW(it,i)+'ch" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Espacio '+(i+1)+'">'; });
-    h+='<p class="qt" lang="en">'+b+'</p>';
+    h+='<p class="qt" lang="en">'+b+baseHTML(it)+'</p>';
   } else if(it.kind==='write'){
-    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
+    h+='<p class="qt" lang="en"><span class="lead">'+esc(it.text)+baseHTML(it)+'</span><input class="line" type="text" data-i="0" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Tu respuesta"></p>';
   } else {
     h+='<p class="qt" lang="en"><span class="lead">'+esc(it.q)+'</span></p><div class="opts" role="group">'+s.order.map(function(o,i){return '<button class="opt" data-opt="'+i+'"><b>'+'ABCD'.charAt(i)+'</b><span lang="en">'+esc(o.t)+'</span></button>'}).join('')+'</div>';
   }
